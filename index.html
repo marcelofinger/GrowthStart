@@ -177,6 +177,7 @@ input,textarea{font-family:inherit;font-size:15px;color:var(--ink)}
 .egrid.wide{grid-template-columns:minmax(0,1fr)}
 .ecol{display:grid;gap:18px;min-width:0}
 .block{background:var(--card);border-radius:16px;padding:24px;display:grid;gap:14px}
+.block.ins{background:var(--soft)}
 .block>h2{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--pm);font-weight:700}
 .objective{font-size:19px;font-weight:600;line-height:1.45;color:var(--ink)}
 .metodo{background:var(--soft);border-radius:16px;padding:22px 24px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 18px;align-items:start}
@@ -484,7 +485,6 @@ const C = {
      "tempo": "2 dias",
      "metodo": {
       "n": "Business Model Canvas",
-      "de": "Alexander Osterwalder e Yves Pigneur",
       "para": "Mostra o negócio inteiro em uma página, em 9 blocos. Nesta fase, cada bloco é uma aposta a ser testada, não uma certeza."
      },
      "obj": "Colocar a ideia inteira em uma página, para enxergar o que você está supondo em cada parte do negócio.",
@@ -555,7 +555,6 @@ const C = {
      "mentor": "Validação de negócios / Lean Startup",
      "metodo": {
       "n": "Matriz CSD e hipóteses testáveis",
-      "de": "Design thinking e Lean Startup",
       "para": "Separa o que você sabe com evidência do que você só acha. As suposições mais arriscadas viram hipóteses para testar em campo."
      },
      "origem": "F1.2 Problema · F1.5 Matriz CSD · F1.6 Hipóteses"
@@ -607,7 +606,6 @@ const C = {
      "mentor": "Estratégia competitiva",
      "metodo": {
       "n": "Mapa competitivo",
-      "de": "Estratégia competitiva",
       "para": "Mostra tudo o que o cliente pode usar no lugar da sua solução, inclusive não fazer nada, e onde existe espaço para você."
      },
      "origem": "F1.9 Análise de Concorrência"
@@ -650,7 +648,6 @@ const C = {
      "tempo": "3 dias",
      "metodo": {
       "n": "Lista de 20 e mapa de acesso",
-      "de": "Customer Development, Steve Blank",
       "para": "Garante que você tem com quem conversar antes de marcar entrevistas e mostra por onde chegar em cada pessoa: contato direto, indicação ou instituição."
      },
      "obj": "Montar uma lista de 20 pessoas do seu público e saber como chegar em cada uma.",
@@ -744,7 +741,6 @@ const C = {
      "mentor": "Pesquisa com clientes / Customer Development",
      "metodo": {
       "n": "Pesquisa qualitativa, Mom Test e pesquisa quantitativa",
-      "de": "Design Thinking (empatia), Rob Fitzpatrick e pesquisa de mercado",
       "para": "A pesquisa qualitativa descobre o porquê: poucas conversas, profundas e abertas. A quantitativa mede o quanto aquilo se repete, com mais pessoas e perguntas fechadas, e sempre vem depois. As entrevistas seguem o Mom Test: perguntar sobre o que a pessoa já fez, não sobre o que acha da sua ideia."
      },
      "origem": "F1.7 Entrevistas com Clientes"
@@ -798,7 +794,6 @@ const C = {
      "mentor": "Marketing / Segmentação",
      "metodo": {
       "n": "Persona, mapa de empatia, jornada atual e Jobs To Be Done",
-      "de": "Design Thinking: Alan Cooper (persona), Dave Gray (mapa de empatia) e Clayton Christensen (Jobs To Be Done)",
       "para": "O mapa de empatia mostra o que o cliente pensa, sente, ouve, vê e faz. A jornada atual mostra como ele resolve o problema hoje, passo a passo. O Jobs To Be Done explica que trabalho ele quer resolver. Juntos, fecham a definição do problema."
      },
      "origem": "F1.3 Persona · F1.4 ICP · F1.8 Jobs To Be Done",
@@ -846,7 +841,6 @@ const C = {
      "mentor": "Finanças para startups / Inteligência de mercado",
      "metodo": {
       "n": "TAM, SAM e SOM de baixo para cima",
-      "de": "Análise de mercado",
       "para": "Estima o mercado contando clientes ideais e multiplicando pelo que cada um paga, em vez de usar números genéricos de relatório."
      },
      "origem": "F1.10 TAM / SAM / SOM"
@@ -932,7 +926,6 @@ const C = {
      "mentor": "Produto / Proposta de valor",
      "metodo": {
       "n": "Como poderíamos, brainstorm e Canvas de Proposta de Valor",
-      "de": "Design Thinking (IDEO e d.school de Stanford) e Alexander Osterwalder",
       "para": "Primeiro, a declaração do problema vira perguntas “Como poderíamos...?” e muitas ideias de solução, sem julgar, até escolher um conceito na matriz de impacto e esforço. Depois, o canvas coloca lado a lado o que o cliente vive e o que esse conceito oferece. O encaixe entre os dois lados é a proposta de valor."
      },
      "canvas": "vpc",
@@ -940,41 +933,80 @@ const C = {
     },
     {
      "id": "3.2",
-     "t": "Protótipo e teste assistido",
+     "t": "Prototipação",
      "dims": [
       "04"
      ],
-     "tempo": "2 semanas",
+     "tempo": "1 semana",
      "metodo": {
-      "n": "Protótipo de baixa fidelidade e teste assistido",
-      "de": "Design thinking e testes de usabilidade",
-      "para": "Um protótipo simples, em papel ou clicável, mostra a solução sem construir nada. No teste assistido você observa a pessoa usando, sem ajudar, e anota onde ela trava.",
-      "src": [
-       "nng"
-      ]
+      "n": "Protótipo de baixa fidelidade",
+      "para": "Uma versão simulada da solução, em papel, slides ou clicável, que mostra como ela funciona sem construir nada. É o material dos testes de uso, de valor e de interesse."
      },
-     "obj": "Colocar uma versão simulada da solução na mão de 5 pessoas do perfil e ver se ela resolve o problema.",
+     "obj": "Construir a versão mais simples da solução, em forma de protótipo, para testar com clientes reais se ela entrega valor, se é fácil de usar e se gera interesse.",
+     "pq": "Construir o produto para descobrir se ele funciona é a forma mais cara de aprender. Um protótipo bem escolhido responde as mesmas perguntas em dias.",
+     "passos": [
+      "Escolher a tarefa principal que a solução precisa resolver, a partir da proposta de valor da 3.1.",
+      "Montar o protótipo mais simples que mostre essa tarefa: papel, slides ou uma ferramenta como Figma ou Canva.",
+      "Preparar o material do teste de interesse: landing com botão, oferta de pré-venda ou roteiro de abordagem.",
+      "Definir antes o que conta como sucesso no teste de uso. Ex.: 4 de 5 pessoas concluem a tarefa sem ajuda.",
+      "Passar o protótipo por uma pessoa próxima e corrigir o que estiver confuso antes dos testes reais."
+     ],
+     "campos": [
+      [
+       "Tarefa principal",
+       "O que o usuário precisa conseguir fazer."
+      ],
+      [
+       "Protótipo e link",
+       "Papel, slides, Figma, Canva..."
+      ],
+      [
+       "Material do teste de interesse e link",
+       "Landing, oferta, roteiro de abordagem..."
+      ],
+      [
+       "Critério de sucesso do teste de uso",
+       "Ex.: 4 de 5 concluem a tarefa sem ajuda e dizem que resolve."
+      ]
+     ],
+     "checks": [
+      "Tarefa principal definida",
+      "Protótipo pronto, com link ou foto",
+      "Material do teste de interesse pronto",
+      "Critério de sucesso do teste de uso escrito antes de testar"
+     ],
+     "mentor": "Produto / UX e prototipação",
+     "origem": "Antiga 3.2, parte de construção do protótipo"
+    },
+    {
+     "id": "3.3",
+     "t": "Teste de proposta de valor e usabilidade",
+     "dims": [
+      "04"
+     ],
+     "tempo": "1 semana",
+     "metodo": {
+      "n": "Teste assistido com pensar em voz alta",
+      "para": "Você observa a pessoa usando o protótipo enquanto ela fala o que pensa, sem ajudar. No fim, pergunta se aquilo resolve o problema dela."
+     },
+     "obj": "Ver se as pessoas do perfil entendem a solução, conseguem usar e enxergam valor nela.",
      "pq": "Cinco testes já mostram a maior parte dos problemas de uso. Descobrir isso num protótipo custa muito menos do que num produto pronto.",
      "passos": [
-      "Escolher a tarefa principal que a solução precisa resolver.",
-      "Montar o protótipo mais simples que mostre essa tarefa: papel, slides ou uma ferramenta como Figma ou Canva.",
       "Convidar 5 pessoas do perfil, de preferência entrevistados da Fase 2.",
-      "Pedir que cada pessoa execute a tarefa pensando em voz alta. Observar sem ajudar.",
-      "Anotar onde travou, o que não entendeu e o que disse sobre o valor.",
+      "Pedir que cada pessoa execute a tarefa principal pensando em voz alta. Observar sem ajudar.",
+      "Anotar onde travou e o que não entendeu.",
+      "No fim, perguntar se resolve o problema dela, o que falta e o que ela usa hoje no lugar.",
+      "Comparar o resultado com o critério de sucesso definido na 3.2.",
       "Ajustar o protótipo e repetir com quem ainda não testou."
      ],
      "campos": [
       [
-       "Tarefa principal testada",
-       "O que o usuário precisa conseguir fazer."
-      ],
-      [
-       "Tipo de protótipo e link",
-       "Papel, slides, Figma, Canva..."
-      ],
-      [
        "Quem testou",
        "Perfil de cada pessoa."
+      ],
+      [
+       "Quantos concluíram a tarefa",
+       "Sem ajuda. Ex.: 4 de 5."
       ],
       [
        "Onde travaram",
@@ -990,16 +1022,17 @@ const C = {
       ]
      ],
      "checks": [
-      "Tarefa principal definida",
       "Protótipo testado com 5 pessoas do perfil",
       "Pontos de travamento registrados",
+      "Percepção de valor registrada nas palavras do cliente",
+      "Resultado comparado ao critério da 3.2",
       "Pelo menos 1 rodada de ajuste feita"
      ],
      "mentor": "Produto / UX e prototipação",
-     "origem": "F2.1 Definição do MVP (parte de protótipo)"
+     "origem": "Antiga 3.2, parte de teste assistido"
     },
     {
-     "id": "3.3",
+     "id": "3.4",
      "t": "Teste de interesse",
      "dims": [
       "03",
@@ -1013,7 +1046,7 @@ const C = {
       "Escrever a hipótese: “Acreditamos que [ação] vai gerar [resultado] em [cliente ideal].”",
       "Definir a métrica, a meta e o critério de pivô antes de rodar.",
       "Definir a duração e a amostra mínima. Ex.: 2 semanas, 100 visitantes ou 30 abordagens.",
-      "Rodar o teste: landing com botão “Quero acesso”, oferta de pré-venda ou abordagem direta.",
+      "Rodar o teste com o material preparado na 3.2: landing com botão “Quero acesso”, oferta de pré-venda ou abordagem direta.",
       "Registrar os números e comparar com o critério."
      ],
      "ref": {
@@ -1072,7 +1105,6 @@ const C = {
      "mentor": "Growth / Experimentação",
      "metodo": {
       "n": "Teste de demanda: fake door, pré-cadastro ou pré-venda",
-      "de": "Lean Startup, Eric Ries",
       "para": "Oferece a solução como se ela já existisse e mede quantas pessoas dão um passo concreto: deixar contato, assinar uma carta de intenção ou pagar antecipado."
      },
      "origem": "F2.2 Planejamento de Experimentos · F2.3 Fake Door & Smoke Tests · F2.5 Métricas de Validação"
@@ -1095,7 +1127,7 @@ const C = {
      [
       "iterar",
       "Iterar o protótipo",
-      "Há interesse, mas o uso travou. Refazer a etapa 3.2."
+      "Há interesse, mas o uso travou. Refazer as etapas 3.2 e 3.3."
      ],
      [
       "proposta",
@@ -1122,7 +1154,6 @@ const C = {
      "tempo": "2 dias",
      "metodo": {
       "n": "Pivotar ou perseverar e Business Model Canvas revisto",
-      "de": "Lean Startup (Eric Ries) e Alexander Osterwalder",
       "para": "Junta o que as fases anteriores provaram e refutaram, decide o rumo e atualiza o canvas da etapa 1.1 com evidências no lugar de apostas."
      },
      "obj": "Registrar o que foi validado e refutado e atualizar o modelo de negócio com o que você aprendeu.",
@@ -1169,7 +1200,6 @@ const C = {
      "tempo": "1 semana",
      "metodo": {
       "n": "Mapa de histórias do usuário e MoSCoW",
-      "de": "Jeff Patton (mapa de histórias) e Dai Clegg (MoSCoW)",
       "para": "O mapa organiza o que o usuário faz, passo a passo, e as funções de cada passo. O MoSCoW separa o que é obrigatório (Must) do que pode esperar (Should, Could e Won’t)."
      },
      "obj": "Definir as funcionalidades da primeira versão a partir do que os testes mostraram, e deixar claro o que fica de fora.",
@@ -1221,7 +1251,6 @@ const C = {
      "tempo": "1 semana",
      "metodo": {
       "n": "Fluxo de telas e wireframes",
-      "de": "Design de interação",
       "para": "O fluxo mostra a ordem das telas na tarefa principal. O wireframe desenha cada tela em blocos simples, sem cor nem acabamento, para quem for desenvolver entender o que construir."
      },
      "obj": "Desenhar as telas do MVP a partir do protótipo testado, prontas para orientar o desenvolvimento.",
@@ -1248,7 +1277,7 @@ const C = {
       ],
       [
        "Correções vindas dos testes",
-       "O que mudou por causa da etapa 3.2."
+       "O que mudou por causa da etapa 3.3."
       ],
       [
        "Regras para o desenvolvimento",
@@ -1274,7 +1303,6 @@ const C = {
      "tempo": "1 semana",
      "metodo": {
       "n": "Preço baseado em valor e clientes-piloto",
-      "de": "Precificação estratégica e Customer Development",
       "para": "Define o preço a partir do valor que a solução gera para o cliente, e não do custo. Clientes-piloto são os primeiros que aceitam usar o MVP, pagando ou com compromisso formal."
      },
      "obj": "Definir quanto cobrar na primeira versão e garantir os primeiros clientes que vão usar o MVP.",
@@ -1282,7 +1310,7 @@ const C = {
      "passos": [
       "Estimar o valor que a solução gera para o cliente: tempo, dinheiro ou risco evitado.",
       "Escolher o modelo de cobrança e um preço de partida.",
-      "Apresentar o preço aos interessados do teste da etapa 3.3.",
+      "Apresentar o preço aos interessados do teste da etapa 3.4.",
       "Fechar o compromisso dos pilotos: pré-venda, desconto de fundador ou carta de intenção.",
       "Combinar com cada piloto o que ele recebe e o que você precisa dele: uso e feedback."
      ],
@@ -1357,7 +1385,7 @@ const C = {
      [
       "teste",
       "Voltar ao teste",
-      "Os pilotos não se comprometeram. Voltar à etapa 3.3."
+      "Os pilotos não se comprometeram. Voltar à etapa 3.4."
      ]
     ]
    }
@@ -1417,15 +1445,30 @@ let saveT = null;
 function save(){ if (!U || !AUTH) return; setSaving("Salvando..."); clearTimeout(saveT); saveT = setTimeout(persist, 700); }
 async function persist(){
   if (!U || !AUTH) return;
-  const row = {user_id:AUTH.id, email:AUTH.email, nome:U.name, startup:U.startup, modelo:U.modelo, fase:U.fase, dados:{e:U.e||{}, g:U.g||{}}, updated_at:new Date().toISOString()};
+  const row = {user_id:AUTH.id, email:AUTH.email, nome:U.name, startup:U.startup, modelo:U.modelo, fase:U.fase, dados:{v:2, e:U.e||{}, g:U.g||{}}, updated_at:new Date().toISOString()};
   const { error } = await SB.from("progresso").upsert(row);
   setSaving(error ? "Não foi possível salvar. Verifique a conexão e tente de novo." : "Salvo", !!error);
+}
+// Dados salvos antes da divisão da Fase 3 (v1): 3.2 era protótipo + teste, 3.3 era teste de interesse.
+function migrar(d){
+  d = d || {}; const e = d.e || {};
+  if ((d.v||1) < 2){
+    const o2 = e["3.2"], o3 = e["3.3"];
+    delete e["3.2"]; delete e["3.3"];
+    if (o3) e["3.4"] = o3;
+    if (o2){
+      const f = o2.f || {}, st = o2.status === "nao" ? "nao" : "and";
+      e["3.2"] = {status: st, f:{0:f[0]||"", 1:f[1]||""}, cv:{}, c:[], ev:o2.ev||""};
+      e["3.3"] = {status: st, f:{0:f[2]||"", 2:f[3]||"", 3:f[4]||"", 4:f[5]||""}, cv:{}, c:[], ev:""};
+    }
+  }
+  return {v:2, e, g:d.g||{}};
 }
 async function loadUser(user){
   AUTH = user;
   const { data } = await SB.from("progresso").select("*").eq("user_id", user.id).maybeSingle();
   if (data){
-    const d = data.dados || {};
+    const d = migrar(data.dados);
     U = {name:data.nome||"", email:data.email||user.email, startup:data.startup||"", modelo:data.modelo||"saas", fase:data.fase||1, e:d.e||{}, g:d.g||{}};
   } else {
     const m = user.user_metadata || {};
@@ -1443,7 +1486,7 @@ function authMsg(m){
   if (/Email not confirmed/i.test(m)) return "Confirme seu e-mail pelo link que enviamos antes de entrar.";
   if (/rate limit|too many/i.test(m)) return "Muitas tentativas seguidas. Aguarde alguns minutos e tente de novo.";
   if (/invalid.*email|email.*invalid/i.test(m)) return "Esse e-mail não parece válido. Confira se tem @ e domínio.";
-  return "Não foi possível concluir agora. Tente de novo em instantes.";
+  return "Não foi possível concluir agora. Tente de novo em instantes." + (m ? " (detalhe: " + m + ")" : "");
 }
 function esc(s){ return String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
 function fase(n){ return C.fases[n-1]; }
@@ -1581,7 +1624,7 @@ function vJourney(){
 
 function mentorCard(title, prof){
   return `<div class="mentor"><div style="display:grid;gap:8px"><h3>${title}</h3>${prof ? `<p class="prof">Mentor indicado<b>${esc(prof)}</b></p>` : ""}<p>Fale com seu consultor. Se precisar, ele conecta você a um mentor especialista. As horas de mentoria já estão no programa.</p></div>
-    <div style="display:grid;gap:6px;justify-items:start"><a class="btn btn-primary" href="${WA_URL}" target="_blank" rel="noopener">Falar com o consultor ${IC.ext}</a><span class="small">WhatsApp ${WA_TXT}</span></div></div>`;
+    <div style="display:grid;gap:6px;justify-items:start"><a class="btn btn-primary" href="${WA_URL}" target="_blank" rel="noopener">Falar com o consultor ${IC.ext}</a></div></div>`;
 }
 function gateCard(){
   return `<div class="mentor"><div style="display:grid;gap:8px"><h3>Decisão com o consultor</h3><p>O gate é revisado com seu consultor no checkpoint da semana.</p></div></div>`;
@@ -1615,7 +1658,7 @@ function vEtapa(){
   let ref = "";
   if (e.ref){ const r = e.ref[u.modelo]; const src = srcLinks(r.src);
     ref = `<div class="ref"><b>Referência para ${esc(C.modelos[u.modelo])}</b><p>${esc(r.t)}</p>${src?`<p class="src">Fonte: ${src}</p>`:""}</div>`; }
-  const m = e.metodo, msrc = srcLinks(m.src);
+  const m = e.metodo;
   const fields = e.campos.map(([l,p],i)=>`<div class="field"><label for="f-${e.id}-${i}">${esc(l)}</label><textarea class="textarea" id="f-${e.id}-${i}" data-f="${i}" placeholder="${esc(p)}">${esc(s.f[i]||"")}</textarea></div>`).join("");
   const checks = e.checks.map((c,i)=>`<label class="ck"><input type="checkbox" data-c="${i}" ${s.c[i]?"checked":""}><span>${esc(c)}</span></label>`).join("");
   const action = s.status === "ok"
@@ -1626,9 +1669,9 @@ function vEtapa(){
     <div class="ehead"><span class="eyebrow">Etapa ${e.id}</span><h1>${esc(e.t)}</h1><div class="meta"><span>${esc(e.tempo)}</span><span id="st-chip">${chip(s.status)}</span></div></div>
     <div class="egrid ${wide?"wide":""}">
       <div class="ecol">
-        <section class="block"><h2>Objetivo</h2><p class="objective">${esc(e.obj)}</p><p>${esc(e.pq)}</p></section>
-        <section class="metodo"><span class="ic">${IC.tool}</span><span class="eyebrow">Metodologia</span><h3>${esc(m.n)}</h3><span class="de">${esc(m.de)}</span><p>${esc(m.para)}</p>${msrc?`<p class="src">Fonte: ${msrc}</p>`:""}</section>
-        <section class="block"><h2>Como fazer</h2><ol class="steps">${e.passos.map(p=>`<li><span>${esc(p)}</span></li>`).join("")}</ol>${ref}</section>
+        <section class="block ins"><h2>Objetivo</h2><p class="objective">${esc(e.obj)}</p><p>${esc(e.pq)}</p></section>
+        <section class="metodo"><span class="ic">${IC.tool}</span><span class="eyebrow">Metodologia</span><h3>${esc(m.n)}</h3><p>${esc(m.para)}</p></section>
+        <section class="block ins"><h2>Como fazer</h2><ol class="steps">${e.passos.map(p=>`<li><span>${esc(p)}</span></li>`).join("")}</ol>${ref}</section>
         ${canvasHTML(e, s, u)}
         <section class="block"><h2>${!e.campos.length ? "Evidência" : e.canvas ? "Complemente" : "Seu entregável"}</h2>${fields}
           <div class="field"><label for="f-ev">Link da evidência</label><input class="input" id="f-ev" data-ev="1" type="url" placeholder="Drive, Notion, Figma, planilha..." value="${esc(s.ev)}"></div></section>
@@ -1680,7 +1723,7 @@ function vMentors(){
       <div><b>3</b><h3>Seu consultor faz a conexão</h3><p>As horas de mentoria já estão incluídas no programa.</p></div>
     </div>
     <div style="display:grid;gap:10px"><h2 style="font-size:18px">Indicados para a Fase ${u.fase} · ${esc(F.nome)}</h2>${rows}</div>
-    <div class="row" style="justify-content:flex-start"><a class="btn btn-primary" href="${WA_URL}" target="_blank" rel="noopener">Falar com o consultor ${IC.ext}</a><a class="btn btn-ghost" href="${MENTOR_URL}" target="_blank" rel="noopener">Conhecer os mentores ${IC.ext}</a><span class="small">WhatsApp ${WA_TXT}</span></div>`;
+    <div class="row" style="justify-content:flex-start"><a class="btn btn-primary" href="${WA_URL}" target="_blank" rel="noopener">Falar com o consultor ${IC.ext}</a><a class="btn btn-ghost" href="${MENTOR_URL}" target="_blank" rel="noopener">Conhecer os mentores ${IC.ext}</a></div>`;
 }
 
 function vProfile(){
@@ -1700,7 +1743,7 @@ function vProfile(){
 
 /* ---------- admin ---------- */
 function rowStats(r){
-  const d = r.dados || {}, e = d.e || {}, g = d.g || {};
+  const d = migrar(r.dados), e = d.e, g = d.g;
   const done = Object.values(e).filter(x => x && x.status === "ok").length;
   const gates = Object.keys(g).filter(k => g[k] && g[k].dec).map(Number).sort((a,b)=>a-b);
   const last = gates.length ? gates[gates.length-1] : null;
@@ -1744,7 +1787,7 @@ function vAdmin(){
 function vAdminDetail(){
   const r = (UI.adminRows || []).find(x => x.user_id === UI.adminSel);
   if (!r) return `<div class="crumb"><button data-act="go" data-v="admin">Startups</button></div><p>Startup não encontrada.</p>`;
-  const d = r.dados || {}, E = d.e || {}, G = d.g || {}, st = rowStats(r);
+  const d = migrar(r.dados), E = d.e, G = d.g, st = rowStats(r);
   const fases = C.fases.map(F => {
     const et = F.etapas.map(e => {
       const s = E[e.id] || {}, status = s.status || "nao";
