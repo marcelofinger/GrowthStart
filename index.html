@@ -45,6 +45,7 @@ input,textarea{font-family:inherit;font-size:15px;color:var(--ink)}
 .st-nao{background:var(--card);color:var(--ink-2)}
 .st-and{background:var(--warn-soft);color:var(--warn)}
 .st-ok{background:var(--ok-soft);color:var(--ok)}
+.st-com{background:var(--soft);color:var(--pm)}
 .st-next{background:var(--soft);color:var(--pm)}
 
 .field{display:grid;gap:6px}
@@ -133,6 +134,7 @@ input,textarea{font-family:inherit;font-size:15px;color:var(--ink)}
 .side-user div{min-width:0}
 .side-user b{display:block;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .side-user span{color:var(--ink-2);font-size:12px}
+.side-user .avatar{color:#fff;font-size:13px}
 .side .logos{margin:0 10px;height:20px}
 .main{min-width:0;display:flex;flex-direction:column}
 .page{padding:32px clamp(16px,4vw,48px) 64px;display:grid;gap:28px;max-width:1120px;width:100%}
@@ -178,6 +180,24 @@ input,textarea{font-family:inherit;font-size:15px;color:var(--ink)}
 .ecol{display:grid;gap:18px;min-width:0}
 .block{background:var(--card);border-radius:16px;padding:24px;display:grid;gap:14px}
 .block.ins{background:var(--soft)}
+.ins-open{justify-self:end;font-size:13px;font-weight:600;color:var(--pm);background:none;border:0;padding:0;text-decoration:underline;text-underline-offset:3px}
+.ins-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;background:var(--soft);border:0;border-radius:16px;padding:18px 24px;text-align:left;color:var(--pd);font-weight:600;font-size:15px}
+.ins-bar span{color:var(--pm);font-size:13px;white-space:nowrap}
+.ins-bar:hover{outline:1.5px solid var(--lil)}
+.block.com{background:#fff;border:2px solid var(--pm)}
+.block.com p{white-space:pre-wrap}
+.nota{background:#fff;border-radius:10px;padding:14px 16px;font-size:14px;border:1px solid var(--line)}
+.nota b{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--pm);margin-bottom:4px}
+.dec-ro{display:grid;gap:8px}
+.dec-ro div{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:14px}
+.dec-ro b{color:var(--ink)}
+.pg-rows{display:grid;gap:10px}
+.pg-row{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) auto auto;gap:14px;align-items:center;background:#fff;border-radius:10px;padding:12px 14px;font-size:14px}
+.pg-row .progress{height:6px}
+.pg-row .n{font-variant-numeric:tabular-nums;font-weight:600;color:var(--ink)}
+.adm-com{display:grid;gap:6px;margin-top:10px}
+.adm-com label{font-size:13px;font-weight:700;color:var(--pm)}
+.adm-gate{display:grid;gap:10px;margin-top:10px}
 .block>h2{justify-self:start;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:var(--pm);font-weight:700;padding:7px 14px;border-radius:999px;line-height:1.2}
 .mt-n{font-size:18px;font-weight:700;color:var(--pd)}
 .tipos{display:grid;gap:8px;margin-top:4px}
@@ -240,8 +260,8 @@ input,textarea{font-family:inherit;font-size:15px;color:var(--ink)}
 .pager{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .pager button{background:#fff;border:1.5px solid var(--line);border-radius:var(--r);padding:14px 16px;text-align:left;display:grid;gap:2px;min-width:0;flex:1 1 220px}
 .pager button:hover{border-color:var(--lil)}
-.pager small{color:var(--ink-2);font-size:12px}
-.pager b{font-size:14px;color:var(--ink)}
+.pager small{color:var(--pm);font-size:13px;font-weight:700}
+.pager b{font-size:14px;color:var(--pm);font-weight:600}
 .pager .nx{text-align:right}
 .done-box{background:var(--ok-soft);color:#0F5A37;border-radius:10px;padding:12px 16px;font-size:14px}
 
@@ -282,11 +302,22 @@ input,textarea{font-family:inherit;font-size:15px;color:var(--ink)}
   .aside{position:static}
   .howto{grid-template-columns:1fr}
   .fase-pick{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .erow{grid-template-columns:40px minmax(0,1fr) auto}
-  .erow .met,.erow .time{display:none}
-  .ruler{grid-template-columns:repeat(4,minmax(150px,1fr))}
+  .erow{grid-template-columns:40px minmax(0,1fr) auto;row-gap:2px}
+  .erow .num{grid-row:1/span 2}
+  .erow h3{grid-column:2;grid-row:1}
+  .erow .met{display:none}
+  .erow .time{display:block;grid-column:2;grid-row:2;font-size:12px;color:var(--ink-2)}
+  .erow .chips{grid-column:3;grid-row:1/span 2}
+  .pg-row{grid-template-columns:minmax(0,1fr) auto;row-gap:8px}
+  .pg-row .progress{grid-column:1/-1;grid-row:2}
 }
 @media (max-width:700px){
+  .ruler{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;overflow:visible}
+  .mk{min-width:0;padding:10px 4px;justify-items:center;text-align:center}
+  .mk .top{flex-direction:column;gap:4px}
+  .mk .b{width:28px;height:28px;font-size:13px}
+  .mk .t{font-size:12px}
+  .mk .q,.mk .here-tag,.grp{display:none}
   .bmc{display:grid;grid-template-columns:1fr;min-width:0}
   .bmc .cell{grid-column:auto!important;grid-row:auto!important}
   .vpc{grid-template-columns:1fr}
@@ -401,7 +432,7 @@ const C = {
   ],
   [
    "atividades",
-   "Atividades principais",
+   "Atividades-chave",
    "O que você precisa fazer bem?"
   ],
   [
@@ -416,7 +447,7 @@ const C = {
   ],
   [
    "relacionamento",
-   "Relacionamento",
+   "Relacionamento com clientes",
    "Como você se relaciona com o cliente?"
   ],
   [
@@ -448,8 +479,8 @@ const C = {
   ],
   [
    "alivios",
-   "Aliviadores de dor",
-   "Como você reduz cada dor?"
+   "Analgésicos",
+   "Como você alivia cada dor?"
   ],
   [
    "criadores",
@@ -489,24 +520,23 @@ const C = {
      "tempo": "2 dias",
      "metodo": {
       "n": "Business Model Canvas",
-      "para": "Mostra o negócio inteiro em uma página, em 9 blocos. Nesta fase, cada bloco é uma aposta a ser testada, não uma certeza."
+      "para": "Quadro de uma página que descreve como o negócio cria, entrega e captura valor, em 9 blocos. Nesta fase, cada bloco é uma aposta, não uma certeza."
      },
-     "obj": "Colocar a ideia inteira em uma página, para enxergar o que você está supondo em cada parte do negócio.",
-     "pq": "Uma ideia na cabeça parece completa. No papel aparecem os buracos: quem paga, como você chega ao cliente, quanto custa entregar.",
+     "obj": "Ter a ideia descrita nos 9 blocos do Business Model Canvas, com as incertezas marcadas.",
      "passos": [
-      "Começar pelos blocos da direita: Segmentos de clientes e Proposta de valor.",
-      "Preencher Canais e Relacionamento: como o cliente conhece, compra e recebe.",
+      "Preencher primeiro Segmentos de clientes e Proposta de valor.",
+      "Preencher Canais e Relacionamento com clientes: como o cliente conhece, compra e recebe.",
       "Preencher Fontes de receita: quem paga, quanto e como.",
-      "Preencher os blocos da esquerda: Atividades, Recursos e Parcerias principais, e a Estrutura de custos.",
-      "Escrever cada bloco em poucas palavras, uma ideia por linha.",
-      "Marcar com um asterisco (*) os itens em que você tem menos certeza."
+      "Preencher Atividades-chave, Recursos principais, Parcerias principais e Estrutura de custos.",
+      "Escrever uma ideia por linha, em poucas palavras.",
+      "Marcar com * os itens de menor certeza."
      ],
      "canvas": "bmc",
      "campos": [],
      "checks": [
       "Os 9 blocos preenchidos",
       "Segmento de clientes específico, não “todo mundo”",
-      "Proposta de valor escrita sem jargão",
+      "Proposta de valor escrita em linguagem simples",
       "Itens de menor certeza marcados com *"
      ],
      "mentor": "Modelo de negócios / Lean Startup",
@@ -519,14 +549,13 @@ const C = {
       "01"
      ],
      "tempo": "2 dias",
-     "obj": "Transformar o canvas em hipóteses testáveis, começando pelas mais arriscadas.",
-     "pq": "Startups morrem por resolver problemas que não existem. Escrever as hipóteses antes de ir a campo evita que você ouça só o que quer ouvir.",
+     "obj": "Ter as 3 hipóteses mais arriscadas do negócio escritas, cada uma com o resultado que a derruba.",
      "passos": [
-      "Descrever o problema em 1 ou 2 frases, sem mencionar a sua solução.",
-      "Passar pelos blocos do canvas e separar Certezas (com a evidência de cada uma), Suposições e Dúvidas.",
-      "Marcar as 3 suposições que, se estiverem erradas, derrubam o negócio.",
-      "Reescrever essas 3 no formato: “Acreditamos que [perfil] tem dificuldade com [problema] porque [razão].”",
-      "Definir para cada hipótese o que a refuta. Ex.: “Refutada se menos de 6 de 10 entrevistados relatarem a dor sem eu sugerir.”"
+      "Escrever o problema em 1 ou 2 frases, sem citar a solução.",
+      "Revisar cada bloco do canvas e separar certezas, suposições e dúvidas. Para cada certeza, anotar a evidência.",
+      "Escolher as 3 suposições que, se estiverem erradas, derrubam o negócio.",
+      "Reescrever cada uma no formato: “Acreditamos que [perfil] tem dificuldade com [problema] porque [motivo].”",
+      "Definir o resultado que derruba cada hipótese. Ex.: menos de 6 em 10 entrevistados relatam a dor sem você sugerir."
      ],
      "campos": [
       [
@@ -543,23 +572,23 @@ const C = {
       ],
       [
        "Dúvidas",
-       "O que você genuinamente não sabe."
+       "O que você ainda não sabe."
       ],
       [
-       "Hipóteses críticas e critério de refutação",
-       "Acreditamos que... Refutada se..."
+       "Hipóteses críticas e o que derruba cada uma",
+       "Acreditamos que... Derrubada se..."
       ]
      ],
      "checks": [
       "Problema escrito sem citar a solução",
-      "Matriz CSD preenchida a partir do canvas",
+      "Certezas, suposições e dúvidas separadas a partir do canvas",
       "3 hipóteses críticas no formato “Acreditamos que...”",
-      "Critério de refutação definido para cada hipótese"
+      "Resultado que derruba cada hipótese definido"
      ],
      "mentor": "Validação de negócios / Lean Startup",
      "metodo": {
-      "n": "Matriz CSD e hipóteses testáveis",
-      "para": "Separa o que você sabe com evidência do que você só acha. As suposições mais arriscadas viram hipóteses para testar em campo."
+      "n": "Matriz CSD e hipóteses",
+      "para": "A Matriz CSD separa o que você sabe com evidência (certezas), o que acredita sem prova (suposições) e o que não sabe (dúvidas). As suposições mais arriscadas viram hipóteses para testar."
      },
      "origem": "F1.2 Problema · F1.5 Matriz CSD · F1.6 Hipóteses"
     },
@@ -571,26 +600,25 @@ const C = {
       "03"
      ],
      "tempo": "4 dias",
-     "obj": "Mapear tudo o que o seu cliente usa hoje para resolver o problema, inclusive não fazer nada.",
-     "pq": "O maior concorrente costuma ser a planilha, o WhatsApp ou o hábito. Se você não sabe por que o cliente trocaria, ele também não sabe.",
+     "obj": "Saber o que o cliente usa hoje para resolver o problema e por que ele trocaria isso pela sua solução.",
      "passos": [
-      "Listar como as pessoas resolvem o problema hoje, gambiarras incluídas. Se puder, pergunte a 3 conhecidos do perfil.",
-      "Pesquisar 3 a 5 concorrentes diretos e 3 indiretos.",
-      "Ler avaliações e reclamações públicas sobre esses concorrentes.",
+      "Listar como as pessoas resolvem o problema hoje, incluindo planilhas, WhatsApp e soluções improvisadas.",
+      "Pesquisar de 3 a 5 concorrentes diretos e 3 indiretos.",
+      "Ler avaliações e reclamações públicas sobre eles.",
       "Escrever em 1 frase por que alguém trocaria a alternativa atual pela sua."
      ],
      "campos": [
       [
        "Como resolvem hoje",
-       "Substitutos e gambiarras."
+       "Ferramentas, soluções improvisadas ou nada."
       ],
       [
        "Concorrentes diretos",
-       "Quem resolve o mesmo problema do mesmo jeito. Com site."
+       "Resolvem o mesmo problema do mesmo jeito. Com site."
       ],
       [
        "Concorrentes indiretos",
-       "Quem resolve o mesmo problema de outro jeito."
+       "Resolvem o mesmo problema de outro jeito."
       ],
       [
        "Reclamações dos clientes deles",
@@ -602,7 +630,7 @@ const C = {
       ]
      ],
      "checks": [
-      "Substitutos e gambiarras mapeados",
+      "Formas atuais de resolver mapeadas",
       "Concorrentes diretos e indiretos listados",
       "Reclamações sobre os concorrentes registradas",
       "Diferencial escrito em 1 frase"
@@ -610,7 +638,7 @@ const C = {
      "mentor": "Estratégia competitiva",
      "metodo": {
       "n": "Mapa competitivo",
-      "para": "Mostra tudo o que o cliente pode usar no lugar da sua solução, inclusive não fazer nada, e onde existe espaço para você."
+      "para": "Lista de tudo o que o cliente pode usar no lugar da sua solução: concorrentes diretos, indiretos e soluções improvisadas, inclusive não fazer nada."
      },
      "origem": "F1.9 Análise de Concorrência"
     }
@@ -619,7 +647,7 @@ const C = {
     "titulo": "Hipóteses definidas",
     "criterios": [
      "Business Model Canvas preenchido nos 9 blocos",
-     "3 hipóteses críticas, cada uma com critério de refutação",
+     "3 hipóteses críticas, cada uma com o resultado que a derruba",
      "Alternativas e concorrentes mapeados"
     ],
     "decisoes": [
@@ -651,17 +679,16 @@ const C = {
      ],
      "tempo": "3 dias",
      "metodo": {
-      "n": "Lista de 20 e mapa de acesso",
-      "para": "Garante que você tem com quem conversar antes de marcar entrevistas e mostra por onde chegar em cada pessoa: contato direto, indicação ou instituição."
+      "n": "Lista de contatos e mapa de acesso",
+      "para": "Lista das pessoas que você vai entrevistar, com o caminho até cada uma: contato direto, indicação ou instituição, como associação, empresa ou grupo."
      },
-     "obj": "Montar uma lista de 20 pessoas do seu público e saber como chegar em cada uma.",
-     "pq": "A maioria das validações para no acesso, não na entrevista. Sem lista e sem caminho, a semana passa e nenhuma conversa acontece.",
+     "obj": "Ter uma lista de 20 pessoas do seu público e o caminho para chegar em cada uma.",
      "passos": [
-      "Listar os lugares onde o seu público está: empresas, associações, grupos, eventos, comunidades online.",
+      "Listar onde o seu público está: empresas, associações, grupos, eventos, comunidades online.",
       "Listar 20 pessoas com nome, perfil e contexto.",
-      "Anotar o caminho até cada uma: contato direto, indicação de alguém ou instituição.",
-      "Pedir 3 indicações a quem já está na sua rede.",
-      "Escrever a mensagem-convite: curta, sem vender a solução, pedindo 20 minutos para aprender."
+      "Anotar o caminho até cada uma: contato direto, indicação ou instituição.",
+      "Pedir 3 indicações a pessoas da sua rede.",
+      "Escrever o convite: curto, sem vender a solução, pedindo 20 minutos de conversa."
      ],
      "campos": [
       [
@@ -677,14 +704,14 @@ const C = {
        "Pessoas da sua rede que abrem portas."
       ],
       [
-       "Mensagem-convite",
+       "Mensagem de convite",
        "O texto que você vai enviar."
       ]
      ],
      "checks": [
       "20 pessoas do perfil listadas",
       "Caminho de acesso anotado para cada uma",
-      "Mensagem-convite escrita sem vender a solução",
+      "Convite escrito sem vender a solução",
       "Convites enviados"
      ],
      "mentor": "Customer Development / Rede de mercado",
@@ -698,16 +725,13 @@ const C = {
       "02"
      ],
      "tempo": "2 semanas",
-     "obj": "Ouvir pelo menos 10 potenciais clientes e confirmar, ou refutar, que a dor existe.",
-     "pq": "O que as pessoas dizem que fariam no futuro quase nunca acontece. O que elas já fizeram no passado é a melhor evidência que você vai ter nesta fase.",
+     "obj": "Ter 10 ou mais entrevistas registradas e saber se a dor existe, com que frequência e o que o cliente já faz para resolver.",
      "passos": [
-      "Montar um roteiro de 5 a 7 perguntas sobre comportamento passado. Ex.: “Me conta a última vez que isso aconteceu. O que você fez?”",
-      "Agendar as conversas com a lista da etapa 2.1. Conte com metade de respostas.",
-      "Conduzir as conversas sem apresentar a solução nos primeiros 20 minutos.",
-      "Registrar as falas dos entrevistados, com as palavras deles, logo após cada conversa.",
-      "Agrupar, ao chegar em 10 entrevistas, o que se repetiu em 3 ou mais.",
-      "Comparar os resultados com o critério de refutação da etapa 1.2.",
-      "Opcional: transformar as 2 ou 3 dores mais fortes em um questionário de até 10 perguntas fechadas e enviar até ter 30 ou mais respostas do perfil. Com menos de 100 respostas, trate o resultado como direção, não como estatística."
+      "Montar um roteiro de 5 a 7 perguntas sobre situações reais. Ex.: “Me conta a última vez que isso aconteceu. O que você fez?”",
+      "Agendar as conversas com a lista da 2.1. Espere resposta de metade dos convites.",
+      "Conduzir as conversas sem apresentar a sua solução.",
+      "Registrar as falas logo após cada conversa, com as palavras do entrevistado.",
+      "Ao chegar em 10, agrupar o que se repetiu em 3 ou mais entrevistas e comparar com as hipóteses da 1.2."
      ],
      "campos": [
       [
@@ -736,18 +760,19 @@ const C = {
       ]
      ],
      "checks": [
-      "Roteiro sem perguntas sobre o futuro (“você usaria?”)",
+      "Roteiro sem perguntas sobre o futuro, como “você usaria?”",
       "10 entrevistas ou mais realizadas",
       "Falas dos entrevistados registradas",
-      "Padrões recorrentes identificados",
-      "Hipóteses da etapa 1.2 marcadas como validadas ou refutadas"
+      "Padrões que se repetiram identificados",
+      "Hipóteses da 1.2 marcadas como validadas ou refutadas"
      ],
      "mentor": "Pesquisa com clientes / Customer Development",
      "metodo": {
-      "n": "Pesquisa qualitativa, Mom Test e pesquisa quantitativa",
-      "para": "A pesquisa qualitativa descobre o porquê: poucas conversas, profundas e abertas. A quantitativa mede o quanto aquilo se repete, com mais pessoas e perguntas fechadas, e sempre vem depois. As entrevistas seguem o Mom Test: perguntar sobre o que a pessoa já fez, não sobre o que acha da sua ideia."
+      "n": "Entrevista qualitativa com o Mom Test",
+      "para": "Conversa aberta com uma pessoa por vez, para entender o problema na prática. O Mom Test orienta a perguntar sobre o que a pessoa já fez, e não sobre o que ela acha da sua ideia."
      },
-     "origem": "F1.7 Entrevistas com Clientes"
+     "origem": "F1.7 Entrevistas com Clientes",
+     "nota": "Opcional: transformar as 2 ou 3 dores mais fortes em um questionário de até 10 perguntas fechadas e buscar 30 ou mais respostas do perfil. Com menos de 100 respostas, use o resultado como direção, não como estatística."
     },
     {
      "id": "2.3",
@@ -757,15 +782,13 @@ const C = {
       "01"
      ],
      "tempo": "1 semana",
-     "obj": "Definir para quem você vende primeiro, com critérios objetivos, a partir do que ouviu nas entrevistas.",
-     "pq": "“Todo mundo” não é cliente. O retrato do cliente explica como ele se comporta, o ICP decide quem entra e quem fica de fora, e o job explica por que alguém “contrata” a sua solução.",
+     "obj": "Ter definido para quem você vai vender primeiro, com critérios objetivos e a declaração do problema.",
      "passos": [
-      "Separar os entrevistados com a dor mais intensa e anotar o que eles têm em comum.",
+      "Separar os entrevistados com a dor mais forte e anotar o que eles têm em comum.",
       "Montar o mapa de empatia com as falas das entrevistas.",
-      "Desenhar a jornada atual: como o cliente resolve o problema hoje, passo a passo, e onde mais dói.",
-      "Descrever o job em 3 camadas: funcional (a tarefa), emocional (como quer se sentir) e social (como quer ser visto).",
-      "Escrever os critérios de fit, os sinais de compra e quem não é cliente.",
-      "Escrever a declaração do problema: “[Cliente] precisa de [necessidade] porque [insight].”"
+      "Desenhar a jornada atual do cliente e marcar onde dói mais.",
+      "Escrever os critérios de cliente ideal, os sinais de que ele precisa agora e quem não é cliente.",
+      "Escrever a declaração do problema: “[Cliente] precisa de [necessidade] porque [motivo].”"
      ],
      "campos": [
       [
@@ -773,12 +796,8 @@ const C = {
        "Passo a passo de como resolve hoje, e onde dói."
       ],
       [
-       "Job funcional, emocional e social",
-       "A tarefa, o sentimento e a imagem que o cliente busca."
-      ],
-      [
-       "Critérios de fit e sinais de compra",
-       "Quem é cliente ideal e o que indica necessidade agora."
+       "Critérios de cliente ideal e sinais de compra",
+       "Quem é o cliente ideal e o que mostra que ele precisa agora."
       ],
       [
        "Quem não é cliente",
@@ -786,19 +805,19 @@ const C = {
       ],
       [
        "Declaração do problema",
-       "[Cliente] precisa de [necessidade] porque [insight]."
+       "[Cliente] precisa de [necessidade] porque [motivo]."
       ]
      ],
      "checks": [
       "Mapa de empatia feito com falas das entrevistas",
       "Jornada atual desenhada, com os pontos de dor",
-      "Critérios de fit e de exclusão definidos",
+      "Critérios de cliente ideal e de exclusão definidos",
       "Declaração do problema escrita"
      ],
      "mentor": "Marketing / Segmentação",
      "metodo": {
-      "n": "Persona, mapa de empatia, jornada atual e Jobs To Be Done",
-      "para": "O mapa de empatia mostra o que o cliente pensa, sente, ouve, vê e faz. A jornada atual mostra como ele resolve o problema hoje, passo a passo. O Jobs To Be Done explica que trabalho ele quer resolver. Juntos, fecham a definição do problema."
+      "n": "Mapa de empatia e jornada atual",
+      "para": "O mapa de empatia organiza o que o cliente pensa, sente, ouve, vê e faz. A jornada atual mostra, passo a passo, como ele resolve o problema hoje e onde dói mais."
      },
      "origem": "F1.3 Persona · F1.4 ICP · F1.8 Jobs To Be Done",
      "canvas": "emp"
@@ -811,13 +830,13 @@ const C = {
       "01"
      ],
      "tempo": "3 dias",
-     "obj": "Estimar o mercado de baixo para cima, contando quantos clientes ideais existem e quanto cada um paga.",
-     "pq": "Um número bilionário tirado de relatório não convence ninguém. Contar clientes ideais e multiplicar pelo que cada um paga, sim.",
+     "obj": "Ter uma estimativa do mercado feita a partir do número de clientes ideais e do valor que cada um pagaria.",
      "passos": [
-      "Usar os critérios de cliente ideal da etapa 2.3 para estimar quantos clientes existem onde você vai atuar. Fontes: IBGE, Sebrae, associações do setor, LinkedIn.",
-      "Multiplicar pelo valor anual que cada cliente pagaria: esse é o mercado que você consegue atender (SAM).",
-      "Definir quanto disso é realista capturar em 3 anos (SOM) e escrever a premissa.",
-      "Registrar todas as fontes usadas."
+      "Estimar quantos clientes com o perfil da 2.3 existem no país. Fontes: IBGE, Sebrae, associações do setor, LinkedIn.",
+      "Multiplicar pelo valor anual que cada um pagaria. Esse é o TAM.",
+      "Fazer a mesma conta só para a região e o perfil que você consegue atender no início. Esse é o SAM.",
+      "Definir que fatia do SAM é realista conquistar em 3 anos e por quê. Esse é o SOM.",
+      "Registrar as fontes e premissas de cada número."
      ],
      "campos": [
       [
@@ -838,14 +857,14 @@ const C = {
       ]
      ],
      "checks": [
-      "Cálculo feito de baixo para cima",
+      "TAM, SAM e SOM calculados de baixo para cima",
       "Fontes citadas",
       "SOM com premissa explícita"
      ],
      "mentor": "Finanças para startups / Inteligência de mercado",
      "metodo": {
       "n": "TAM, SAM e SOM de baixo para cima",
-      "para": "Estima o mercado contando clientes ideais e multiplicando pelo que cada um paga, em vez de usar números genéricos de relatório."
+      "para": "TAM é o mercado total, SAM é a parte que você consegue atender e SOM é a fatia realista para os primeiros anos. De baixo para cima quer dizer contar clientes e multiplicar pelo valor, em vez de usar números prontos de relatório."
      },
      "origem": "F1.10 TAM / SAM / SOM"
     }
@@ -892,15 +911,14 @@ const C = {
       "03"
      ],
      "tempo": "1 semana",
-     "obj": "Ligar as dores e os jobs que você ouviu ao que a sua solução entrega, em uma frase que o cliente entende.",
-     "pq": "Se o cliente não entende o que você faz em poucos segundos, nenhum canal vai funcionar. A proposta precisa nascer do que você ouviu, não do que você imagina.",
+     "obj": "Ter um conceito de solução escolhido e a proposta de valor escrita em uma frase, ligada às dores ouvidas nas entrevistas.",
      "passos": [
-      "Reescrever a declaração do problema da etapa 2.3 em 3 a 5 perguntas “Como poderíamos...?”.",
-      "Gerar pelo menos 20 ideias de solução, sozinho ou com 2 ou 3 pessoas, sem julgar nenhuma.",
-      "Posicionar as ideias na matriz de impacto para o cliente e esforço para testar, e escolher o conceito de maior impacto e menor esforço.",
-      "Preencher o canvas, começando pelo Perfil do cliente com o que você ouviu nas entrevistas.",
-      "Preencher o Mapa de valor com o conceito escolhido e ligar cada aliviador a uma dor real. O que não tiver par, corte.",
-      "Escrever a frase “Ajudamos [cliente ideal] a [resultado] por meio de [diferencial].” e testar com 5 pessoas do perfil."
+      "Transformar a declaração do problema da 2.3 em 3 a 5 perguntas “Como poderíamos...?”.",
+      "Gerar pelo menos 20 ideias de solução, sem julgar nenhuma. Se puder, com 2 ou 3 pessoas.",
+      "Posicionar as ideias na matriz de impacto para o cliente e esforço para testar, e escolher a de maior impacto e menor esforço.",
+      "Preencher o Perfil do cliente com o que você ouviu nas entrevistas.",
+      "Preencher o Mapa de valor com a ideia escolhida. Ligar cada analgésico a uma dor real e cortar o que ficar sem par.",
+      "Escrever a frase: “Ajudamos [cliente ideal] a [resultado] por meio de [diferencial].”"
      ],
      "campos": [
       [
@@ -914,23 +932,18 @@ const C = {
       [
        "Frase de proposta de valor",
        "Ajudamos... a... por meio de..."
-      ],
-      [
-       "Como as 5 pessoas reagiram",
-       "O que entenderam e o que não entenderam."
       ]
      ],
      "checks": [
       "20 ou mais ideias geradas antes de escolher",
       "Conceito escolhido na matriz de impacto e esforço",
-      "Cada aliviador ligado a uma dor real",
-      "Frase de proposta de valor escrita",
-      "4 de 5 pessoas entenderam a frase sem ajuda"
+      "Cada analgésico ligado a uma dor real",
+      "Frase de proposta de valor escrita"
      ],
      "mentor": "Produto / Proposta de valor",
      "metodo": {
-      "n": "Como poderíamos, brainstorm e Canvas de Proposta de Valor",
-      "para": "Primeiro, a declaração do problema vira perguntas “Como poderíamos...?” e muitas ideias de solução, sem julgar, até escolher um conceito na matriz de impacto e esforço. Depois, o canvas coloca lado a lado o que o cliente vive e o que esse conceito oferece. O encaixe entre os dois lados é a proposta de valor."
+      "n": "Como poderíamos, matriz de impacto e esforço e Canvas de Proposta de Valor",
+      "para": "As perguntas “Como poderíamos...?” abrem ideias de solução. A matriz de impacto e esforço ajuda a escolher uma. O Canvas de Proposta de Valor confere se a ideia escolhida responde às tarefas, dores e ganhos do cliente."
      },
      "canvas": "vpc",
      "origem": "F1.11 Proposta de Valor"
@@ -944,7 +957,7 @@ const C = {
      "tempo": "1 semana",
      "metodo": {
       "n": "Protótipo de baixa fidelidade",
-      "para": "Uma versão simulada da solução que mostra como ela funciona sem construir nada. É o material dos testes de uso, de valor e de interesse. Escolha o tipo mais simples que responda o que você precisa testar.",
+      "para": "Versão simulada da solução, que mostra como ela funciona sem construir o produto. Escolha o tipo mais simples que permita ao cliente entender e usar a solução.",
       "tipos": [
        [
         "Esboço em papel",
@@ -968,14 +981,12 @@ const C = {
        ]
       ]
      },
-     "obj": "Construir a versão mais simples da solução, em forma de protótipo, para testar com clientes reais se ela entrega valor, se é fácil de usar e se gera interesse.",
-     "pq": "Construir o produto para descobrir se ele funciona é a forma mais cara de aprender. Um protótipo bem escolhido responde as mesmas perguntas em dias.",
+     "obj": "Ter um protótipo que mostre como a solução resolve a tarefa principal, pronto para o teste com clientes.",
      "passos": [
-      "Escolher a tarefa principal que a solução precisa resolver, a partir da proposta de valor da 3.1.",
-      "Escolher o tipo de protótipo mais simples que mostre essa tarefa, entre os tipos da metodologia, e montar.",
-      "Preparar o material do teste de interesse: landing com botão, oferta de pré-venda ou roteiro de abordagem.",
-      "Definir antes o que conta como sucesso no teste de uso. Ex.: 4 de 5 pessoas concluem a tarefa sem ajuda.",
-      "Passar o protótipo por uma pessoa próxima e corrigir o que estiver confuso antes dos testes reais."
+      "Escolher a tarefa principal que a solução precisa resolver, com base na proposta de valor da 3.1.",
+      "Escolher o tipo de protótipo mais simples para mostrar essa tarefa e montar.",
+      "Definir o que conta como sucesso no teste. Ex.: 4 de 5 pessoas concluem a tarefa sem ajuda.",
+      "Mostrar o protótipo a uma pessoa próxima e corrigir o que estiver confuso."
      ],
      "campos": [
       [
@@ -987,19 +998,15 @@ const C = {
        "Esboço, wireframe, mockup, navegável ou vídeo."
       ],
       [
-       "Material do teste de interesse e link",
-       "Landing, oferta, roteiro de abordagem..."
-      ],
-      [
-       "Critério de sucesso do teste de uso",
+       "Critério de sucesso do teste",
        "Ex.: 4 de 5 concluem a tarefa sem ajuda e dizem que resolve."
       ]
      ],
      "checks": [
       "Tarefa principal definida",
       "Protótipo pronto, com link ou foto",
-      "Material do teste de interesse pronto",
-      "Critério de sucesso do teste de uso escrito antes de testar"
+      "Critério de sucesso escrito antes de testar",
+      "Protótipo revisado com uma pessoa próxima"
      ],
      "mentor": "Produto / UX e prototipação",
      "origem": "Antiga 3.2, parte de construção do protótipo"
@@ -1013,22 +1020,25 @@ const C = {
      "tempo": "1 semana",
      "metodo": {
       "n": "Teste assistido com pensar em voz alta",
-      "para": "Você observa a pessoa usando o protótipo enquanto ela fala o que pensa, sem ajudar. No fim, pergunta se aquilo resolve o problema dela."
+      "para": "A pessoa usa o protótipo e fala em voz alta o que está pensando, enquanto você observa sem ajudar. No fim, você confere se a proposta de valor faz sentido para ela."
      },
-     "obj": "Ver se as pessoas do perfil entendem a solução, conseguem usar e enxergam valor nela.",
-     "pq": "Cinco testes já mostram a maior parte dos problemas de uso. Descobrir isso num protótipo custa muito menos do que num produto pronto.",
+     "obj": "Saber se pessoas do perfil entendem a proposta de valor, conseguem usar o protótipo e veem valor na solução.",
      "passos": [
       "Convidar 5 pessoas do perfil, de preferência entrevistados da Fase 2.",
-      "Pedir que cada pessoa execute a tarefa principal pensando em voz alta. Observar sem ajudar.",
+      "Ler a frase de proposta de valor e pedir que a pessoa explique, com as palavras dela, o que a solução faz.",
+      "Pedir que ela execute a tarefa principal no protótipo, pensando em voz alta. Observar sem ajudar.",
       "Anotar onde travou e o que não entendeu.",
-      "No fim, perguntar se resolve o problema dela, o que falta e o que ela usa hoje no lugar.",
-      "Comparar o resultado com o critério de sucesso definido na 3.2.",
-      "Ajustar o protótipo e repetir com quem ainda não testou."
+      "Perguntar se resolve o problema dela e o que falta.",
+      "Comparar com o critério da 3.2, ajustar o protótipo e repetir com quem ainda não testou."
      ],
      "campos": [
       [
        "Quem testou",
        "Perfil de cada pessoa."
+      ],
+      [
+       "Como entenderam a proposta de valor",
+       "O que entenderam e o que não entenderam."
       ],
       [
        "Quantos concluíram a tarefa",
@@ -1049,8 +1059,8 @@ const C = {
      ],
      "checks": [
       "Protótipo testado com 5 pessoas do perfil",
+      "Entendimento da proposta de valor registrado",
       "Pontos de travamento registrados",
-      "Percepção de valor registrada nas palavras do cliente",
       "Resultado comparado ao critério da 3.2",
       "Pelo menos 1 rodada de ajuste feita"
      ],
@@ -1065,26 +1075,25 @@ const C = {
       "02"
      ],
      "tempo": "2 semanas",
-     "obj": "Medir o interesse real com um passo concreto do cliente, com meta e critério definidos antes de começar.",
-     "pq": "Definir o critério depois de ver o resultado é a forma mais comum de se enganar. O número que decide precisa estar escrito antes.",
+     "obj": "Saber, com números, se o cliente dá um passo concreto pela solução: deixar contato, assinar uma carta de intenção ou pagar antecipado.",
      "passos": [
-      "Escolher o passo pedido ao cliente: deixar contato, assinar carta de intenção ou pagar antecipado. Quanto mais custa para o cliente, mais forte o sinal.",
-      "Escrever a hipótese: “Acreditamos que [ação] vai gerar [resultado] em [cliente ideal].”",
-      "Definir a métrica, a meta e o critério de pivô antes de rodar.",
-      "Definir a duração e a amostra mínima. Ex.: 2 semanas, 100 visitantes ou 30 abordagens.",
-      "Rodar o teste com o material preparado na 3.2: landing com botão “Quero acesso”, oferta de pré-venda ou abordagem direta.",
-      "Registrar os números e comparar com o critério."
+      "Escolher o passo que vai pedir ao cliente. Quanto mais custa para ele, mais forte o sinal: contato, carta de intenção ou pagamento.",
+      "Montar o material: página com botão “Quero acesso”, oferta de pré-venda ou roteiro de abordagem.",
+      "Escrever, antes de começar, a meta e o número abaixo do qual você muda de rumo.",
+      "Definir a duração e o mínimo de pessoas alcançadas. Ex.: 2 semanas e 100 visitantes, ou 30 abordagens.",
+      "Rodar o teste e registrar os números.",
+      "Comparar o resultado com a meta e decidir o próximo passo."
      ],
      "ref": {
       "saas": {
-       "t": "Landing com cadastro de e-mail e 1 ou 2 perguntas de qualificação, com tráfego do perfil ideal: abaixo de 5% é sinal fraco, de 5% a 15% é sinal real, acima de 15% é forte. Para comparar: a mediana de landing pages de SaaS já no mercado é 3,8%. Em abordagem direta, 20% das conversas avançando para piloto é o piso de validação do Growth Plan.",
+       "t": "Página com cadastro de e-mail e 1 ou 2 perguntas de qualificação, divulgada para o perfil ideal: abaixo de 5% de cadastros é sinal fraco, de 5% a 15% é sinal real, acima de 15% é forte. Para comparar: a mediana de páginas de SaaS já no mercado é 3,8%. Em abordagem direta, 20% das conversas avançando para piloto é o mínimo de validação do Growth Plan.",
        "src": [
         "causo",
         "unb"
        ]
       },
       "app": {
-       "t": "Lista de espera só com e-mail converte alto com tráfego morno: ferramentas de lista de espera citam 20% a 40%. Com anúncio para público frio, espere bem menos. Por isso, conte também quantos abrem o primeiro e-mail e quantos respondem a uma pergunta.",
+       "t": "Lista de espera só com e-mail tem cadastro alto quando o público já conhece você: ferramentas de lista de espera citam 20% a 40%. Com anúncio para quem não conhece, espere bem menos. Por isso, conte também quantos abrem o primeiro e-mail e quantos respondem a uma pergunta.",
        "src": [
         "ll"
        ]
@@ -1102,15 +1111,15 @@ const C = {
      },
      "campos": [
       [
-       "Hipótese do experimento",
-       "Acreditamos que... vai gerar..."
+       "Passo pedido e material",
+       "O que você pediu ao cliente e o link do material."
       ],
       [
-       "Métrica, meta e critério de pivô",
-       "Escrito antes de rodar."
+       "Meta e limite para mudar de rumo",
+       "Escrito antes de começar."
       ],
       [
-       "Canal, duração e amostra",
+       "Canal, duração e alcance",
        "Onde, por quanto tempo, com quantas pessoas."
       ],
       [
@@ -1119,19 +1128,19 @@ const C = {
       ],
       [
        "Conclusão",
-       "Validou ou refutou? Qual o próximo passo?"
+       "Atingiu a meta? Qual o próximo passo?"
       ]
      ],
      "checks": [
-      "Critério de sucesso e de pivô definidos antes de rodar",
-      "Amostra mínima atingida",
+      "Meta e limite definidos antes de começar",
+      "Mínimo de pessoas alcançado",
       "Resultados registrados com números",
-      "Conclusão comparada ao critério"
+      "Resultado comparado à meta"
      ],
      "mentor": "Growth / Experimentação",
      "metodo": {
-      "n": "Teste de demanda: fake door, pré-cadastro ou pré-venda",
-      "para": "Oferece a solução como se ela já existisse e mede quantas pessoas dão um passo concreto: deixar contato, assinar uma carta de intenção ou pagar antecipado."
+      "n": "Teste de demanda",
+      "para": "Você apresenta a solução como se ela já estivesse disponível e mede quantas pessoas dão o passo pedido. Pode ser uma página com botão de cadastro, uma oferta de pré-venda ou uma abordagem direta."
      },
      "origem": "F2.2 Planejamento de Experimentos · F2.3 Fake Door & Smoke Tests · F2.5 Métricas de Validação"
     }
@@ -1140,9 +1149,8 @@ const C = {
     "titulo": "Solução validada",
     "criterios": [
      "Protótipo testado com 5 ou mais pessoas do perfil",
-     "A maioria concluiu a tarefa principal e disse que resolve",
-     "Teste de interesse atingiu o critério definido antes",
-     "Sinal concreto: pré-cadastro qualificado, carta de intenção ou pré-venda"
+     "A maioria entendeu a proposta, concluiu a tarefa e disse que resolve",
+     "Teste de interesse atingiu a meta, com um sinal concreto: cadastro qualificado, carta de intenção ou pré-venda"
     ],
     "decisoes": [
      [
@@ -1158,7 +1166,7 @@ const C = {
      [
       "proposta",
       "Rever a proposta de valor",
-      "O uso funciona, mas o interesse ficou abaixo do critério. Voltar à etapa 3.1."
+      "O uso funciona, mas o interesse ficou abaixo da meta. Voltar à etapa 3.1."
      ]
     ]
    }
@@ -1180,16 +1188,14 @@ const C = {
      "tempo": "2 dias",
      "metodo": {
       "n": "Pivotar ou perseverar e Business Model Canvas revisto",
-      "para": "Junta o que as fases anteriores provaram e refutaram, decide o rumo e atualiza o canvas da etapa 1.1 com evidências no lugar de apostas."
+      "para": "Perseverar é seguir com o modelo. Pivotar é mudar uma parte dele, como público, problema ou solução, com base no que os testes mostraram. O canvas da 1.1 é reescrito com evidências no lugar de apostas."
      },
-     "obj": "Registrar o que foi validado e refutado e atualizar o modelo de negócio com o que você aprendeu.",
-     "pq": "O objetivo não é estar certo, é aprender rápido. Comparar o canvas de antes e de depois mostra o quanto a ideia mudou, e por quê.",
+     "obj": "Ter o Business Model Canvas atualizado com o que foi validado e refutado, e a decisão de seguir ou mudar de rumo.",
      "passos": [
       "Listar as hipóteses validadas e refutadas, com o número que decidiu cada uma.",
-      "Reabrir o canvas da etapa 1.1. O que você escreveu lá aparece em cinza em cada bloco.",
-      "Reescrever cada bloco com o que foi aprendido.",
-      "Marcar os blocos que mudaram.",
-      "Registrar a decisão: perseverar ou pivotar segmento, problema ou solução."
+      "Reabrir o canvas: o que você escreveu na 1.1 aparece em cinza em cada bloco.",
+      "Reescrever cada bloco com o que foi aprendido e marcar os que mudaram.",
+      "Registrar a decisão: perseverar ou pivotar público, problema ou solução, e o motivo."
      ],
      "canvas": "bmc",
      "canvasFrom": "1.1",
@@ -1226,28 +1232,27 @@ const C = {
      "tempo": "1 semana",
      "metodo": {
       "n": "Mapa de histórias do usuário e MoSCoW",
-      "para": "O mapa organiza o que o usuário faz, passo a passo, e as funções de cada passo. O MoSCoW separa o que é obrigatório (Must) do que pode esperar (Should, Could e Won’t)."
+      "para": "O mapa organiza, passo a passo, o que o usuário faz e as funcionalidades de cada passo. O MoSCoW classifica cada uma em Must (obrigatória), Should (importante), Could (desejável) e Won’t (fica de fora agora)."
      },
-     "obj": "Definir as funcionalidades da primeira versão a partir do que os testes mostraram, e deixar claro o que fica de fora.",
-     "pq": "O MVP que tenta fazer tudo demora, custa caro e não ensina nada. A primeira versão só precisa resolver a tarefa principal de ponta a ponta.",
+     "obj": "Ter a lista de funcionalidades da primeira versão e a lista do que fica de fora.",
      "passos": [
-      "Escrever a jornada do usuário na tarefa principal, em 4 a 6 passos.",
-      "Listar, abaixo de cada passo, as funções necessárias, usando o que apareceu nos testes assistidos.",
-      "Classificar cada função: Must (sem ela não resolve), Should, Could ou Won’t (agora não).",
-      "Traçar a linha do MVP: só os Must de cada passo.",
-      "Escrever a lista do que fica de fora e por quê."
+      "Escrever, em 4 a 6 passos, o que o usuário faz para completar a tarefa principal.",
+      "Listar abaixo de cada passo as funcionalidades necessárias, usando o que apareceu nos testes da 3.3.",
+      "Classificar cada funcionalidade em Must, Should, Could ou Won’t.",
+      "Deixar no MVP só os Must.",
+      "Registrar o que fica de fora e por quê."
      ],
      "campos": [
       [
-       "Passos da jornada do usuário",
+       "Passos do usuário",
        "De 4 a 6 passos na tarefa principal."
       ],
       [
-       "Funções por passo",
-       "Passo · funções"
+       "Funcionalidades por passo",
+       "Passo · funcionalidades"
       ],
       [
-       "Must have",
+       "Must",
        "O que entra no MVP."
       ],
       [
@@ -1260,8 +1265,8 @@ const C = {
       ]
      ],
      "checks": [
-      "Jornada do usuário escrita em passos",
-      "Funções classificadas em MoSCoW",
+      "Passos do usuário escritos",
+      "Funcionalidades classificadas em MoSCoW",
       "MVP só com os Must",
       "Lista do que fica de fora registrada"
      ],
@@ -1277,16 +1282,15 @@ const C = {
      "tempo": "1 semana",
      "metodo": {
       "n": "Fluxo de telas e wireframes",
-      "para": "O fluxo mostra a ordem das telas na tarefa principal. O wireframe desenha cada tela em blocos simples, sem cor nem acabamento, para quem for desenvolver entender o que construir."
+      "para": "O fluxo de telas mostra a ordem das telas na tarefa principal. O wireframe desenha cada tela em blocos simples, sem cor nem acabamento."
      },
-     "obj": "Desenhar as telas do MVP a partir do protótipo testado, prontas para orientar o desenvolvimento.",
-     "pq": "Telas definidas antes de programar evitam retrabalho e deixam o orçamento de desenvolvimento mais preciso.",
+     "obj": "Ter o fluxo e os wireframes das telas do MVP, testados e prontos para orientar o desenvolvimento.",
      "passos": [
-      "Desenhar o fluxo da tarefa principal: da primeira tela até o momento em que o usuário percebe o valor.",
-      "Fazer um wireframe para cada tela do fluxo, só com as funções Must.",
-      "Corrigir os pontos em que os usuários travaram no teste assistido.",
+      "Desenhar o fluxo da tarefa principal, da primeira tela até o cliente perceber o valor.",
+      "Fazer o wireframe de cada tela, só com as funcionalidades Must.",
+      "Corrigir os pontos em que as pessoas travaram no teste da 3.3.",
       "Testar o fluxo com 3 pessoas do perfil.",
-      "Anotar em cada tela as regras e informações que o desenvolvedor precisa saber."
+      "Anotar em cada tela as regras que quem vai desenvolver precisa saber."
      ],
      "campos": [
       [
@@ -1303,17 +1307,17 @@ const C = {
       ],
       [
        "Correções vindas dos testes",
-       "O que mudou por causa da etapa 3.3."
+       "O que mudou por causa da 3.3."
       ],
       [
        "Regras para o desenvolvimento",
-       "O que o desenvolvedor precisa saber."
+       "O que quem vai desenvolver precisa saber."
       ]
      ],
      "checks": [
       "Fluxo da tarefa principal desenhado",
       "Wireframe de cada tela",
-      "Travamentos do teste assistido corrigidos",
+      "Travamentos do teste da 3.3 corrigidos",
       "Fluxo testado com 3 pessoas do perfil"
      ],
      "mentor": "UX / Design de produto",
@@ -1329,16 +1333,15 @@ const C = {
      "tempo": "1 semana",
      "metodo": {
       "n": "Preço baseado em valor e clientes-piloto",
-      "para": "Define o preço a partir do valor que a solução gera para o cliente, e não do custo. Clientes-piloto são os primeiros que aceitam usar o MVP, pagando ou com compromisso formal."
+      "para": "O preço parte do valor que a solução gera para o cliente, e não do custo. Clientes-piloto são os primeiros a usar o MVP, pagando ou com um compromisso formal."
      },
-     "obj": "Definir quanto cobrar na primeira versão e garantir os primeiros clientes que vão usar o MVP.",
-     "pq": "Um MVP sem usuários garantidos começa do zero no dia do lançamento. Pilotos comprometidos antes de construir reduzem o risco e mostram que o preço faz sentido.",
+     "obj": "Ter o preço da primeira versão definido e pelo menos 3 clientes-piloto comprometidos.",
      "passos": [
       "Estimar o valor que a solução gera para o cliente: tempo, dinheiro ou risco evitado.",
       "Escolher o modelo de cobrança e um preço de partida.",
-      "Apresentar o preço aos interessados do teste da etapa 3.4.",
+      "Apresentar o preço a pelo menos 5 interessados do teste da 3.4.",
       "Fechar o compromisso dos pilotos: pré-venda, desconto de fundador ou carta de intenção.",
-      "Combinar com cada piloto o que ele recebe e o que você precisa dele: uso e feedback."
+      "Combinar com cada piloto o que ele recebe e o que você precisa dele: uso e retorno."
      ],
      "ref": {
       "saas": {
@@ -1471,14 +1474,15 @@ let saveT = null;
 function save(){ if (!U || !AUTH) return; setSaving("Salvando..."); clearTimeout(saveT); saveT = setTimeout(persist, 700); }
 async function persist(){
   if (!U || !AUTH) return;
-  const row = {user_id:AUTH.id, email:AUTH.email, nome:U.name, startup:U.startup, modelo:U.modelo, fase:U.fase, dados:{v:2, e:U.e||{}, g:U.g||{}}, updated_at:new Date().toISOString()};
+  const row = {user_id:AUTH.id, email:AUTH.email, nome:U.name, startup:U.startup, modelo:U.modelo, fase:U.fase, dados:{v:3, e:U.e||{}, g:U.g||{}}, updated_at:new Date().toISOString()};
   const { error } = await SB.from("progresso").upsert(row);
   setSaving(error ? "Não foi possível salvar. Verifique a conexão e tente de novo." : "Salvo", !!error);
 }
 // Dados salvos antes da divisão da Fase 3 (v1): 3.2 era protótipo + teste, 3.3 era teste de interesse.
 function migrar(d){
   d = d || {}; const e = d.e || {};
-  if ((d.v||1) < 2){
+  const v0 = d.v || 1;
+  if (v0 < 2){
     const o2 = e["3.2"], o3 = e["3.3"];
     delete e["3.2"]; delete e["3.3"];
     if (o3) e["3.4"] = o3;
@@ -1488,7 +1492,41 @@ function migrar(d){
       e["3.3"] = {status: st, f:{0:f[2]||"", 2:f[3]||"", 3:f[4]||"", 4:f[5]||""}, cv:{}, c:[], ev:""};
     }
   }
-  return {v:2, e, g:d.g||{}};
+  if (v0 < 3){
+    // v3: revisão da metodologia (campos da 2.3, 3.2, 3.3 e 3.4 mudaram de posição)
+    const mv = (id, map) => { const s = e[id]; if (!s || !s.f) return; const o = s.f, n = {}; Object.entries(map).forEach(([a,b]) => { if (o[a]) n[b] = o[a]; }); s.f = n; };
+    const m32 = e["3.2"] && e["3.2"].f ? e["3.2"].f[2] : "";
+    const h34 = e["3.4"] && e["3.4"].f ? e["3.4"].f[0] : "";
+    mv("2.3", {0:0, 2:1, 3:2, 4:3});
+    mv("3.2", {0:0, 1:1, 3:2});
+    mv("3.3", {0:0, 1:2, 2:3, 3:4, 4:5});
+    if (e["3.4"] && e["3.4"].f){ e["3.4"].f[0] = [m32, h34].filter(Boolean).join("\n"); }
+    ["3.2","3.3","3.4"].forEach(id => { if (e[id]){ e[id].c = []; if (e[id].status === "ok") e[id].status = "and"; } });
+  }
+  d.v = 3; d.e = e;
+  return {v:3, e, g:d.g||{}};
+}
+// Decisões de gate: as do consultor valem; decisões antigas registradas pela própria startup ficam como fallback.
+function gatesDe(cons, g){
+  const out = {}; Object.entries(g || {}).forEach(([n,x]) => { if (x && x.dec) out[n] = {dec:x.dec, nota:"", at:null}; });
+  Object.entries((cons && cons.gates) || {}).forEach(([n,x]) => { if (x && x.dec) out[n] = x; });
+  return out;
+}
+function faseDe(cons, gl){
+  const g = gatesDe(cons, gl); let f = 1;
+  for (let n = 1; n < NF; n++){ if (g[n] && g[n].dec === "avancar") f = n + 1; else break; }
+  return f;
+}
+let CONS = {}, consAt = 0;
+async function loadCons(uid){
+  const { data } = await SB.from("consultoria").select("*").eq("user_id", uid).maybeSingle();
+  CONS = (data && data.dados) || {}; consAt = Date.now();
+  if (U){ const f = faseDe(CONS, U.g); if (U.fase !== f){ U.fase = f; save(); } }
+}
+async function refreshCons(){
+  if (!AUTH || IS_ADMIN || Date.now() - consAt < 15000) return;
+  const before = JSON.stringify(CONS); await loadCons(AUTH.id);
+  if (JSON.stringify(CONS) !== before) render();
 }
 async function loadUser(user){
   AUTH = user;
@@ -1503,6 +1541,7 @@ async function loadUser(user){
   }
   const a = await SB.from("admins").select("email").eq("email", (user.email||"").toLowerCase()).maybeSingle();
   IS_ADMIN = !!(a && a.data);
+  CONS = {}; if (!IS_ADMIN) await loadCons(user.id);
 }
 function authMsg(m){
   m = String(m||"");
@@ -1636,12 +1675,13 @@ function vJourney(){
   const n = UI.viewFase || u.fase; UI.viewFase = n;
   const F = fase(n), dc = doneCount(u, n), tot = F.etapas.length;
   const next = F.etapas.find(e => statusOf(u,e.id) !== "ok");
-  const gs = u.g && u.g[n] && u.g[n].dec;
+  const gd = (gatesDe(CONS, u.g)[n] || {}).dec;
+  const com = CONS.com || {};
   const rows = F.etapas.map(e=>{
     let st = statusOf(u,e.id); if (e === next && st === "nao") st = "next";
-    return `<button class="erow" data-act="open" data-v="${e.id}"><span class="num">${e.id}</span><h3>${esc(e.t)}</h3><span class="met">${esc(e.metodo.n)}</span><span class="time">${esc(e.tempo)}</span>${chip(st)}</button>`;
+    return `<button class="erow" data-act="open" data-v="${e.id}"><span class="num">${e.id}</span><h3>${esc(e.t)}</h3><span class="met">${esc(e.metodo.n)}</span><span class="time">${esc(e.tempo)}</span><span class="chips">${com[e.id] && com[e.id].t ? '<span class="chip st-com">Comentário</span> ' : ""}${chip(st)}</span></button>`;
   }).join("");
-  const gateRow = `<button class="erow gate" data-act="gate" data-v="${n}"><span class="num">Gate</span><h3>${esc(F.gate.titulo)}</h3><span class="met">Decisão da fase</span><span class="time"></span>${gs ? '<span class="chip st-ok">Registrado</span>' : `<span class="chip st-nao">${dc}/${tot} etapas</span>`}</button>`;
+  const gateRow = `<button class="erow gate" data-act="gate" data-v="${n}"><span class="num">Gate</span><h3>${esc(F.gate.titulo)}</h3><span class="met">Decisão da fase</span><span class="time"></span><span class="chips">${gd ? '<span class="chip st-ok">Decidido</span>' : `<span class="chip st-nao">${dc}/${tot} etapas</span>`}</span></button>`;
   return `${ruler(u, n)}
     <div class="fhead"><span class="eyebrow">Fase ${n} · ${esc(F.grupo)}</span><h2>${esc(F.nome)}</h2><p class="obj">${esc(F.obj)}</p>
       <div class="prog-row"><div class="progress"><i style="width:${dc/tot*100}%"></i></div><b>${dc} de ${tot} etapas</b></div></div>
@@ -1691,20 +1731,30 @@ function vEtapa(){
     ? `<div class="done-box">Etapa concluída.</div><button class="btn btn-ghost" data-act="reopen">Reabrir</button>`
     : `<span class="small" id="ck-hint">${all ? "" : "Marque todos os critérios para concluir."}</span><button class="btn btn-primary" id="btn-done" data-act="done" ${all?"":"disabled"}>Concluir etapa</button>`;
   const wide = !!e.canvas;
+  UI.ins = UI.ins || {};
+  const insOpen = UI.ins[e.id] ?? (s.status === "nao");
+  const c = (CONS.com || {})[e.id];
+  const comCard = c && c.t ? `<section class="block com"><h2>Comentário do consultor</h2><p>${esc(c.t)}</p><span class="small">${esc(fmtDate(c.at))}</span></section>` : "";
+  const nota = e.nota ? `<div class="nota"><b>Opcional</b>${esc(e.nota.replace(/^Opcional:\s*/,""))}</div>` : "";
+  const ins = insOpen
+    ? `<button class="ins-open" data-act="ins">Ocultar instruções</button>
+        <section class="block ins"><h2>Objetivo</h2><p class="objective">${esc(e.obj)}</p></section>
+        <section class="block ins"><h2>Metodologia</h2><h3 class="mt-n">${esc(m.n)}</h3><p>${esc(m.para)}</p>${m.tipos?`<div class="tipos">${m.tipos.map(([n,d])=>`<div><b>${esc(n)}:</b> ${esc(d)}</div>`).join("")}</div>`:""}</section>
+        <section class="block ins"><h2>Como fazer</h2><ol class="steps">${e.passos.map(p=>`<li><span>${esc(p)}</span></li>`).join("")}</ol>${nota}${ref}</section>`
+    : `<button class="ins-bar" data-act="ins">Objetivo, metodologia e como fazer<span>Ver instruções</span></button>`;
   return `<div class="crumb"><button data-act="back">Fase ${F.n} · ${esc(F.nome)}</button><span>/</span><span>Etapa ${e.id}</span></div>
     <div class="ehead"><span class="eyebrow">Etapa ${e.id}</span><h1>${esc(e.t)}</h1><div class="meta"><span>${esc(e.tempo)}</span><span id="st-chip">${chip(s.status)}</span></div></div>
     <div class="egrid ${wide?"wide":""}">
       <div class="ecol">
-        <section class="block ins"><h2>Objetivo</h2><p class="objective">${esc(e.obj)}</p><p>${esc(e.pq)}</p></section>
-        <section class="block ins"><h2>Metodologia</h2><h3 class="mt-n">${esc(m.n)}</h3><p>${esc(m.para)}</p>${m.tipos?`<div class="tipos">${m.tipos.map(([n,d])=>`<div><b>${esc(n)}:</b> ${esc(d)}</div>`).join("")}</div>`:""}</section>
-        <section class="block ins"><h2>Como fazer</h2><ol class="steps">${e.passos.map(p=>`<li><span>${esc(p)}</span></li>`).join("")}</ol>${ref}</section>
+        ${comCard}
+        ${ins}
         ${canvasHTML(e, s, u)}
         <section class="block"><h2>${!e.campos.length ? "Evidência" : e.canvas ? "Complemente" : "Seu entregável"}</h2>${fields}
-          <div class="field"><label for="f-ev">Link da evidência</label><input class="input" id="f-ev" data-ev="1" type="url" placeholder="Drive, Notion, Figma, planilha..." value="${esc(s.ev)}"></div></section>
+          <div class="field"><label for="f-ev">Link da evidência (opcional)</label><input class="input" id="f-ev" data-ev="1" type="url" placeholder="Drive, Notion, Figma, planilha..." value="${esc(s.ev)}"></div></section>
         <section class="block"><h2>Critério de concluído</h2><div class="checks">${checks}</div><div class="foot">${action}</div></section>
         <div class="pager">
-          ${prev ? `<button data-act="open" data-v="${prev.id}"><small>Anterior</small><b>${prev.id} ${esc(prev.t)}</b></button>` : `<span></span>`}
-          ${next ? `<button class="nx" data-act="open" data-v="${next.id}"><small>Próxima</small><b>${next.id} ${esc(next.t)}</b></button>` : `<button class="nx" data-act="gate" data-v="${F.n}"><small>Fim da fase</small><b>Gate · ${esc(F.gate.titulo)}</b></button>`}
+          ${prev ? `<button data-act="open" data-v="${prev.id}"><small>« Anterior</small><b>${prev.id} ${esc(prev.t)}</b></button>` : `<span></span>`}
+          ${next ? `<button class="nx" data-act="open" data-v="${next.id}"><small>Próxima »</small><b>${next.id} ${esc(next.t)}</b></button>` : `<button class="nx" data-act="gate" data-v="${F.n}"><small>Fim da fase »</small><b>Gate · ${esc(F.gate.titulo)}</b></button>`}
         </div>
       </div>
       <aside class="aside">${mentorCard("Travou nesta etapa?", e.mentor)}</aside>
@@ -1714,20 +1764,19 @@ function vEtapa(){
 function vGate(){
   const u = me(), n = UI.gate, F = fase(n);
   u.g = u.g || {}; const g = u.g[n] = u.g[n] || {c:[], dec:null, just:""};
-  if (UI.gateDec == null) UI.gateDec = g.dec;
   const crit = F.gate.criterios.map((c,i)=>`<label class="ck"><input type="checkbox" data-gc="${i}" ${g.c[i]?"checked":""}><span>${esc(c)}</span></label>`).join("");
-  const decs = F.gate.decisoes.map(([k,t,d])=>`<button class="dec" role="radio" aria-checked="${UI.gateDec===k}" data-act="dec" data-v="${k}"><span class="rd"></span><span><b>${esc(t)}</b><p>${esc(d)}</p></span></button>`).join("");
-  const metAll = F.gate.criterios.every((_,i)=>g.c[i]);
-  const warn = UI.gateDec === "avancar" && !metAll ? `<div class="note note-warn">Nem todos os critérios foram atingidos.</div>` : "";
-  const reg = g.dec ? `<div class="done-box">Decisão registrada: ${esc(F.gate.decisoes.find(d=>d[0]===g.dec)[1])}</div>` : "<span></span>";
+  const cd = gatesDe(CONS, u.g)[n];
+  const dd = cd && cd.dec ? (F.gate.decisoes.find(x=>x[0]===cd.dec) || [,"",""]) : null;
+  const decBox = dd
+    ? `<div class="done-box"><b>Decisão do consultor: ${esc(dd[1])}</b><br>${esc(dd[2])}${cd.nota ? `<br><br>${esc(cd.nota)}` : ""}</div>${cd.at ? `<span class="small">${esc(fmtDate(cd.at))}</span>` : ""}`
+    : `<p>A decisão é registrada pelo consultor no checkpoint. As possibilidades são:</p><div class="dec-ro">${F.gate.decisoes.map(([k,t,d])=>`<div><b>${esc(t)}</b><br>${esc(d)}</div>`).join("")}</div>`;
   return `<div class="crumb"><button data-act="back">Fase ${n} · ${esc(F.nome)}</button><span>/</span><span>Gate</span></div>
     <div class="ehead"><span class="eyebrow">Gate da Fase ${n}</span><h1>${esc(F.gate.titulo)}</h1><p>${esc(F.q)}</p></div>
     <div class="egrid">
       <div class="ecol">
         <section class="block"><h2>Critérios</h2><div class="checks">${crit}</div></section>
-        <section class="block"><h2>Decisão</h2><div class="decs" role="radiogroup">${decs}</div>${warn}
-          <div class="field"><label for="g-just">Justifique com números</label><textarea class="textarea" id="g-just" data-gj="1" placeholder="Ex.: 12 entrevistas, 8 relataram a dor sem sugestão.">${esc(g.just)}</textarea></div>
-          <div class="foot">${reg}<button class="btn btn-primary" data-act="gsave" ${UI.gateDec?"":"disabled"}>Registrar decisão</button></div></section>
+        <section class="block"><h2>Seus números</h2><div class="field"><label for="g-just">Resuma os resultados que sustentam a decisão</label><textarea class="textarea" id="g-just" data-gj="1" placeholder="Ex.: 12 entrevistas, 8 relataram a dor sem sugestão.">${esc(g.just)}</textarea></div></section>
+        <section class="block"><h2>Decisão</h2>${decBox}</section>
         ${n === NF ? upsell() : ""}
       </div>
       <aside class="aside">${gateCard()}</aside>
@@ -1754,33 +1803,54 @@ function vMentors(){
 
 function vProfile(){
   const u = me();
-  const modelos = Object.entries(C.modelos).map(([k,v])=>`<label class="opt"><input type="radio" name="modelo" value="${k}" ${u.modelo===k?"checked":""}><span>${esc(v)}</span></label>`).join("");
-  return `<div class="fhead"><span class="eyebrow">Minha startup</span><h2>${esc(u.startup)}</h2></div>
+  const prog = IS_ADMIN ? "" : (() => {
+    const total = allEtapas().filter(e => statusOf(u, e.id) === "ok").length;
+    const rows = C.fases.map(F => {
+      const d = doneCount(u, F.n), t = F.etapas.length, cd = gatesDe(CONS, u.g)[F.n];
+      const gl = cd && cd.dec ? `<span class="chip st-ok">${esc((F.gate.decisoes.find(x=>x[0]===cd.dec)||[,""])[1])}</span>` : `<span class="chip st-nao">Gate pendente</span>`;
+      return `<div class="pg-row"><span><b>Fase ${F.n}</b> · ${esc(F.nome)}</span><div class="progress"><i style="width:${d/t*100}%"></i></div><span class="n">${d}/${t}</span>${gl}</div>`;
+    }).join("");
+    return `<section class="block" style="max-width:720px"><h2>Progresso</h2><p><b>Fase ${u.fase} · ${esc(fase(u.fase).nome)}</b>. ${total} de ${TOTAL_ETAPAS} etapas concluídas.</p><div class="pg-rows">${rows}</div></section>`;
+  })();
+  const modelos = Object.entries(C.modelos).map(([k,v])=>`<label class="opt"><input type="radio" name="modelo" data-pfm="1" value="${k}" ${u.modelo===k?"checked":""}><span>${esc(v)}</span></label>`).join("");
+  return `<div class="fhead"><span class="eyebrow">${IS_ADMIN ? "Minha conta" : "Minha startup"}</span><h2>${esc(IS_ADMIN ? u.name : u.startup)}</h2></div>
+    ${prog}
     <form class="pform" data-form="profile" novalidate>
       <div class="grid2">
-        <div class="field"><label for="p-name">Seu nome</label><input class="input" id="p-name" name="name" value="${esc(u.name)}"></div>
-        <div class="field"><label for="p-startup">Nome da startup ou da ideia</label><input class="input" id="p-startup" name="startup" value="${esc(u.startup)}"></div>
+        <div class="field"><label for="p-name">Seu nome</label><input class="input" id="p-name" name="name" data-pf="name" value="${esc(u.name)}"></div>
+        <div class="field"><label for="p-startup">Nome da startup ou da ideia</label><input class="input" id="p-startup" name="startup" data-pf="startup" value="${esc(u.startup)}"></div>
       </div>
       <div class="field"><label>Modelo de negócio</label><div class="opts">${modelos}</div></div>
-      <div class="row"><button class="btn btn-primary" type="submit">Salvar</button><span class="small">${esc(u.email)}</span></div>
+      <div class="row"><span class="small">As alterações são salvas automaticamente.</span><span class="small">${esc(u.email)}</span></div>
     </form>
     <div class="row" style="max-width:720px"><button class="btn-link" data-act="logout">Sair da conta</button></div>`;
 }
 
 /* ---------- admin ---------- */
+function consOf(uid){ return (UI.adminCons || {})[uid] || {}; }
 function rowStats(r){
-  const d = migrar(r.dados), e = d.e, g = d.g;
-  const done = Object.values(e).filter(x => x && x.status === "ok").length;
+  const d = migrar(r.dados), e = d.e, cons = consOf(r.user_id), g = gatesDe(cons, d.g);
+  const done = allEtapas().filter(x => e[x.id] && e[x.id].status === "ok").length;
   const gates = Object.keys(g).filter(k => g[k] && g[k].dec).map(Number).sort((a,b)=>a-b);
   const last = gates.length ? gates[gates.length-1] : null;
   const lastDec = last ? (fase(last).gate.decisoes.find(x => x[0] === g[last].dec) || [,""])[1] : "";
-  return {done, last, lastDec};
+  return {done, last, lastDec, fase: faseDe(cons, d.g)};
+}
+let consT = {};
+function consSave(uid){
+  setSaving("Salvando..."); clearTimeout(consT[uid]);
+  consT[uid] = setTimeout(async () => {
+    const { error } = await SB.from("consultoria").upsert({user_id: uid, dados: consOf(uid), updated_at: new Date().toISOString()});
+    setSaving(error ? "Não foi possível salvar. Verifique a conexão e tente de novo." : "Salvo", !!error);
+  }, 600);
 }
 function fmtDate(s){ if (!s) return ""; const d = new Date(s); return d.toLocaleDateString("pt-BR", {day:"2-digit", month:"2-digit"}) + " " + d.toLocaleTimeString("pt-BR", {hour:"2-digit", minute:"2-digit"}); }
 async function loadAdmin(){
   UI.adminErr = "";
   const { data, error } = await SB.from("progresso").select("*").order("updated_at", {ascending:false});
-  if (error) UI.adminErr = "Não foi possível carregar as startups. Atualize a página.";
+  const cres = await SB.from("consultoria").select("*");
+  if (error || cres.error) UI.adminErr = "Não foi possível carregar as startups. Atualize a página.";
+  UI.adminCons = {}; (cres.data || []).forEach(x => { UI.adminCons[x.user_id] = x.dados || {}; });
   UI.adminRows = (data || []).filter(r => !AUTH || r.user_id !== AUTH.id);
   if (UI.view === "admin" || UI.view === "adminDetail") render();
 }
@@ -1788,7 +1858,7 @@ function vAdmin(){
   if (UI.adminRows === null){ loadAdmin(); return `<div class="fhead"><span class="eyebrow">Painel do consultor</span><h2>Startups</h2><p>Carregando...</p></div>`; }
   const rows = UI.adminRows;
   const ativos7 = rows.filter(r => r.updated_at && (Date.now() - new Date(r.updated_at)) < 7*864e5).length;
-  const porFase = n => rows.filter(r => (r.fase||1) === n).length;
+  const porFase = n => rows.filter(r => rowStats(r).fase === n).length;
   const stats = `<div class="stats">
     <div class="stat"><b>${rows.length}</b><span>Startups cadastradas</span></div>
     <div class="stat"><b>${ativos7}</b><span>Ativas nos últimos 7 dias</span></div>
@@ -1799,7 +1869,7 @@ function vAdmin(){
     return `<tr class="click" data-act="adm" data-v="${esc(r.user_id)}" tabindex="0">
       <td><b>${esc(r.startup || "Sem nome")}</b></td>
       <td>${esc(r.nome || "")}<br><span class="small">${esc(r.email || "")}</span></td>
-      <td>Fase ${esc(r.fase || 1)} · ${esc(fase(r.fase || 1).nome)}</td>
+      <td>Fase ${st.fase} · ${esc(fase(st.fase).nome)}</td>
       <td class="num"><div class="mini-prog"><div class="progress"><i style="width:${pct}%"></i></div>${st.done}/${TOTAL_ETAPAS}</div></td>
       <td>${st.last ? `Gate ${st.last}: ${esc(st.lastDec)}` : `<span class="small">Nenhum</span>`}</td>
       <td class="num">${esc(fmtDate(r.updated_at))}</td></tr>`;
@@ -1813,7 +1883,8 @@ function vAdmin(){
 function vAdminDetail(){
   const r = (UI.adminRows || []).find(x => x.user_id === UI.adminSel);
   if (!r) return `<div class="crumb"><button data-act="go" data-v="admin">Startups</button></div><p>Startup não encontrada.</p>`;
-  const d = migrar(r.dados), E = d.e, G = d.g, st = rowStats(r);
+  const d = migrar(r.dados), E = d.e, G = d.g, st = rowStats(r), cons = consOf(r.user_id);
+  UI.adminDec = UI.adminDec || {};
   const fases = C.fases.map(F => {
     const et = F.etapas.map(e => {
       const s = E[e.id] || {}, status = s.status || "nao";
@@ -1823,20 +1894,25 @@ function vAdminDetail(){
       const checks = e.checks.filter((_, i) => s.c && s.c[i]).length;
       const ev = s.ev ? `<dt>Evidência</dt><dd>${esc(s.ev)}</dd>` : "";
       const content = canvas + fields + ev;
-      return `<details><summary><span>${esc(e.id)} ${esc(e.t)}</span>${chip(status)}</summary>
+      const cm = (cons.com || {})[e.id] || {};
+      return `<details><summary><span>${esc(e.id)} ${esc(e.t)}</span><span>${cm.t ? '<span class="chip st-com">Comentário</span> ' : ""}${chip(status)}</span></summary>
         <p class="small" style="margin-top:8px">Critérios marcados: ${checks} de ${e.checks.length}</p>
-        ${content ? `<dl>${content}</dl>` : `<p class="empty">Nada registrado ainda.</p>`}</details>`;
+        ${content ? `<dl>${content}</dl>` : `<p class="empty">Nada registrado ainda.</p>`}
+        <div class="adm-com"><label for="com-${esc(e.id)}">Comentário para a startup</label><textarea class="textarea" id="com-${esc(e.id)}" data-com="${esc(e.id)}" placeholder="A startup vê este comentário no topo da etapa.">${esc(cm.t || "")}</textarea></div></details>`;
     }).join("");
-    const g = G[F.n];
-    const gate = g && g.dec ? `<details open><summary><span>Gate · ${esc(F.gate.titulo)}</span><span class="chip st-ok">Registrado</span></summary><dl>
-        <dt>Decisão</dt><dd>${esc((F.gate.decisoes.find(x => x[0] === g.dec) || [,""])[1])}</dd>
-        <dt>Critérios marcados</dt><dd>${F.gate.criterios.filter((_, i) => g.c && g.c[i]).map(esc).join("\n") || "Nenhum"}</dd>
-        ${g.just ? `<dt>Justificativa</dt><dd>${esc(g.just)}</dd>` : ""}</dl></details>`
-      : `<details><summary><span>Gate · ${esc(F.gate.titulo)}</span><span class="chip st-nao">Pendente</span></summary></details>`;
+    const g = G[F.n] || {}, cg = gatesDe(cons, G)[F.n] || {};
+    const sel = UI.adminDec[F.n] ?? cg.dec ?? null;
+    const decs = F.gate.decisoes.map(([k,t,dsc])=>`<button class="dec" role="radio" aria-checked="${sel===k}" data-act="adec" data-v="${F.n}:${k}"><span class="rd"></span><span><b>${esc(t)}</b><p>${esc(dsc)}</p></span></button>`).join("");
+    const gate = `<details ${!cg.dec && F.n === st.fase ? "open" : ""}><summary><span>Gate · ${esc(F.gate.titulo)}</span>${cg.dec ? `<span class="chip st-ok">${esc((F.gate.decisoes.find(x=>x[0]===cg.dec)||[,""])[1])}</span>` : '<span class="chip st-nao">Pendente</span>'}</summary><dl>
+        <dt>Critérios marcados pela startup</dt><dd>${F.gate.criterios.filter((_, i) => g.c && g.c[i]).map(esc).join("\n") || "Nenhum"}</dd>
+        ${g.just ? `<dt>Números da startup</dt><dd>${esc(g.just)}</dd>` : ""}</dl>
+        <div class="adm-gate"><div class="decs" role="radiogroup">${decs}</div>
+          <div class="field"><label for="gn-${F.n}">Observação para a startup (opcional)</label><textarea class="textarea" id="gn-${F.n}" data-gnota="${F.n}">${esc(cg.nota || "")}</textarea></div>
+          <div class="foot">${cg.at ? `<span class="small">Registrado em ${esc(fmtDate(cg.at))}</span>` : "<span></span>"}<button class="btn btn-primary" data-act="agsave" data-v="${F.n}" ${sel ? "" : "disabled"}>Registrar decisão</button></div></div></details>`;
     return `<section class="ro"><h3>Fase ${F.n} · ${esc(F.nome)}</h3>${et}${gate}</section>`;
   }).join("");
   return `<div class="crumb"><button data-act="go" data-v="admin">Startups</button><span>/</span><span>${esc(r.startup || "")}</span></div>
-    <div class="ehead"><span class="eyebrow">Fase ${esc(r.fase || 1)} · ${esc(fase(r.fase || 1).nome)}</span><h1>${esc(r.startup || "Sem nome")}</h1>
+    <div class="ehead"><span class="eyebrow">Fase ${st.fase} · ${esc(fase(st.fase).nome)}</span><h1>${esc(r.startup || "Sem nome")}</h1>
       <div class="meta"><span>${esc(r.nome || "")}</span><span>${esc(r.email || "")}</span><span>${esc(C.modelos[r.modelo] || "")}</span><span>${st.done} de ${TOTAL_ETAPAS} etapas concluídas</span><span>Atualizado ${esc(fmtDate(r.updated_at))}</span></div></div>
     ${fases}`;
 }
@@ -1850,19 +1926,22 @@ document.addEventListener("click", ev => {
   else if (a==="logout"){ clearTimeout(saveT); SB.auth.signOut().finally(()=>{ AUTH=null; U=null; IS_ADMIN=false; UI = {...UI, view:"auth", authTab:"login", viewFase:null, adminRows:null, adminSel:null}; render(); }); }
   else if (a==="adm"){ UI.adminSel = v; UI.view = "adminDetail"; render(); }
   else if (a==="admreload"){ UI.adminRows = null; render(); }
-  else if (a==="go"){ UI.view = v; if (v==="journey") UI.viewFase = UI.viewFase || u.fase; if (v==="admin") UI.adminRows = null; render(); }
+  else if (a==="go"){ UI.view = v; if (v==="journey") UI.viewFase = UI.viewFase || u.fase; if (v==="admin") UI.adminRows = null; render(); refreshCons(); }
   else if (a==="vf"){ UI.viewFase = +v; keep(); }
-  else if (a==="open"){ UI.etapa = v; UI.viewFase = findEtapa(v).fase; UI.view="etapa"; render(); }
+  else if (a==="open"){ UI.etapa = v; UI.viewFase = findEtapa(v).fase; UI.view="etapa"; render(); refreshCons(); }
+  else if (a==="ins"){ UI.ins = UI.ins || {}; const s = est(u, UI.etapa); UI.ins[UI.etapa] = !(UI.ins[UI.etapa] ?? (s.status === "nao")); keep(); }
+  else if (a==="adec"){ const [n,k] = v.split(":"); UI.adminDec = UI.adminDec || {}; UI.adminDec[n] = k; keep(); }
+  else if (a==="agsave"){
+    const n = v, uid = UI.adminSel, k = (UI.adminDec || {})[n]; if (!k) return;
+    UI.adminCons[uid] = UI.adminCons[uid] || {}; const c = UI.adminCons[uid]; c.gates = c.gates || {};
+    const nt = document.getElementById("gn-" + n);
+    c.gates[n] = {dec: k, nota: nt ? nt.value : "", at: new Date().toISOString()};
+    consSave(uid); keep(); toast("Decisão registrada.");
+  }
   else if (a==="back"){ UI.view="journey"; render(); }
   else if (a==="done"){ est(u,UI.etapa).status="ok"; save(); keep(); toast(`Etapa ${UI.etapa} concluída.`); }
   else if (a==="reopen"){ est(u,UI.etapa).status="and"; save(); keep(); }
-  else if (a==="gate"){ UI.gate = +v; UI.gateDec = null; UI.view="gate"; render(); }
-  else if (a==="dec"){ UI.gateDec = v; keep(); }
-  else if (a==="gsave"){
-    const n = UI.gate; u.g[n].dec = UI.gateDec;
-    if (UI.gateDec === "avancar" && n < NF){ u.fase = Math.max(u.fase, n+1); save(); UI.viewFase = n+1; UI.view="journey"; render(); toast(`Você está na Fase ${n+1}.`); }
-    else { save(); keep(); toast("Decisão registrada."); }
-  }
+  else if (a==="gate"){ UI.gate = +v; UI.view="gate"; render(); refreshCons(); }
 });
 
 document.addEventListener("input", ev => {
@@ -1871,6 +1950,8 @@ document.addEventListener("input", ev => {
   else if (t.dataset.cv !== undefined){ const s = est(u, UI.etapa); s.cv[t.dataset.cv] = t.value; touch(s); save(); }
   else if (t.dataset.ev){ const s = est(u, UI.etapa); s.ev = t.value; touch(s); save(); }
   else if (t.dataset.gj){ u.g[UI.gate].just = t.value; save(); }
+  else if (t.dataset.pf){ if (t.value.trim()){ u[t.dataset.pf] = t.value; save(); } }
+  else if (t.dataset.com !== undefined){ const uid = UI.adminSel; UI.adminCons[uid] = UI.adminCons[uid] || {}; const c = UI.adminCons[uid]; c.com = c.com || {}; c.com[t.dataset.com] = {t: t.value, at: new Date().toISOString()}; consSave(uid); }
 });
 
 document.addEventListener("change", ev => {
@@ -1881,6 +1962,7 @@ document.addEventListener("change", ev => {
     const btn = document.getElementById("btn-done"); if (btn) btn.disabled = !all;
     const h = document.getElementById("ck-hint"); if (h) h.textContent = all ? "" : "Marque todos os critérios para concluir.";
   } else if (t.dataset.gc !== undefined){ u.g[UI.gate].c[t.dataset.gc] = t.checked; save(); }
+  else if (t.dataset.pfm){ u.modelo = t.value; save(); }
 });
 function touch(s){ if (s.status === "nao"){ s.status = "and"; const c = document.getElementById("st-chip"); if (c) c.innerHTML = chip("and"); } }
 
