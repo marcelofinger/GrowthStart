@@ -231,6 +231,7 @@ input,textarea{font-family:inherit;font-size:15px;color:var(--ink)}
 .c-proposta{grid-column:5/7;grid-row:1/3;background:var(--soft);border-color:#E2D2F7}.c-relacionamento{grid-column:7/9;grid-row:1}.c-canais{grid-column:7/9;grid-row:2}
 .c-segmentos{grid-column:9/11;grid-row:1/3}.c-custos{grid-column:1/6;grid-row:3}.c-receitas{grid-column:6/11;grid-row:3}
 .c-custos textarea,.c-receitas textarea{min-height:70px}
+.pbmc .c-parcerias{grid-column:1/3;grid-row:1/3}.pbmc .c-atividades{grid-column:3/5;grid-row:1}.pbmc .c-recursos{grid-column:3/5;grid-row:2}.pbmc .c-proposta{grid-column:5/7;grid-row:1/3}.pbmc .c-relacionamento{grid-column:7/9;grid-row:1}.pbmc .c-canais{grid-column:7/9;grid-row:2}.pbmc .c-segmentos{grid-column:9/11;grid-row:1/3}.pbmc .c-custos{grid-column:1/6;grid-row:3}.pbmc .c-receitas{grid-column:6/11;grid-row:3}
 .vpc{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .vpc .side-v{display:grid;gap:8px;align-content:start}
 .vpc h3{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--pm);padding:2px 2px 4px}
@@ -240,6 +241,128 @@ input,textarea{font-family:inherit;font-size:15px;color:var(--ink)}
 .emp .c-pensa,.emp .c-ouve,.emp .c-ve,.emp .c-fala{grid-column:span 1}
 .emp .c-dores,.emp .c-ganhos{grid-column:span 2;background:var(--soft);border-color:#E2D2F7}
 .emp .cell textarea{min-height:90px}
+.cell{position:relative}
+.cv-exp{position:absolute;top:6px;right:6px;width:28px;height:28px;border-radius:8px;border:0;background:transparent;color:var(--ink-2);display:grid;place-items:center;cursor:pointer}
+.cv-exp:hover{background:var(--soft);color:var(--pm)}
+.cv-exp svg{width:16px;height:16px}
+.cell label{padding-right:28px}
+.modal{position:fixed;inset:0;background:rgba(36,23,58,.45);display:grid;place-items:center;z-index:50;padding:24px}
+.mbox{background:#fff;border-radius:18px;width:min(860px,100%);max-height:calc(100vh - 48px);display:grid;grid-template-rows:auto auto minmax(0,1fr);gap:10px;padding:22px 24px}
+.mhead{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.mhead h3{font-size:20px;color:var(--pd)}
+.mbox textarea{width:100%;min-height:55vh;border:1.5px solid var(--line);border-radius:12px;padding:14px 16px;font-size:16px;line-height:1.55;resize:vertical;color:var(--ink);font-family:inherit}
+.mbox textarea:focus{outline:none;border-color:var(--pm)}
+.ehead .meta .btn{margin-left:auto}
+.adm-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.adm-tools .small{margin-right:auto}
+.st-ready{background:#FFF1D6;color:#8A5A00}
+.upd{font-size:12px;color:var(--ink-2);font-weight:500}
+.team dl{display:grid;gap:6px}
+.sf{display:grid;gap:10px}
+.sf-sum{font-size:13px;color:var(--ink-2)}
+.sf-sum b{color:var(--ink)}
+.li-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 14px;align-items:start}
+.li-n{font-weight:700;color:var(--pm);font-size:14px;padding-top:2px}
+.li-body{display:grid;gap:6px}
+.li-body label{font-size:12px;font-weight:700;color:var(--pd)}
+.li-body textarea,.li-body input,.li-body select,.sf-row input,.sf-row select{width:100%;border:1.5px solid var(--line);border-radius:8px;padding:8px 10px;font:inherit;font-size:14px;color:var(--ink);background:#fff}
+.li-body textarea{min-height:60px;resize:vertical}
+.li-body textarea:focus,.li-body input:focus,.li-body select:focus,.sf-row input:focus,.sf-row select:focus{outline:none;border-color:var(--pm)}
+.li-del{border:0;background:none;color:var(--ink-2);font-size:13px;text-decoration:underline;cursor:pointer;padding:2px}
+.li-del:hover{color:#B3261E}
+.sf-add{justify-self:start}
+.sf-head,.sf-row{display:grid;gap:8px;align-items:center}
+.sf-head{font-size:12px;font-weight:700;color:var(--pd);padding:0 2px}
+.sf-c .sf-head,.sf-c .sf-row{grid-template-columns:1.1fr 1.2fr 1.4fr 150px 70px}
+.sf-f .sf-head,.sf-f .sf-row{grid-template-columns:1.6fr 1fr 120px 1.4fr 70px}
+.sf-row{background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px}
+.mk-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.mk-col{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px;display:grid;gap:6px;align-content:start;font-size:14px}
+.mk-col b{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--pm)}
+.mk-col.must{border-color:var(--pm);background:var(--soft)}
+.mk-col ul{margin:0;padding-left:18px;display:grid;gap:3px}
+.mk-col .none{color:var(--ink-2);font-size:13px}
+.mkt{display:grid;gap:8px}
+.mkt-row{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:grid;grid-template-columns:200px minmax(0,1fr);gap:8px 14px;align-items:start}
+.mkt-row .t b{display:block;color:var(--pd)}
+.mkt-row .t span{font-size:12px;color:var(--ink-2)}
+.hs-st{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:2px 10px}
+.hs-validada{background:var(--ok-soft);color:var(--ok)}.hs-refutada{background:#FDE7E7;color:#B3261E}.hs-inconclusiva{background:#FFF1D6;color:#8A5A00}.hs-testar{background:#EEEDF2;color:var(--ink-2)}
+.notas{background:#FFFBEF;border:1px solid #F1E2B8;border-radius:12px;padding:14px 16px;display:grid;gap:8px}
+.notas b{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#8A5A00}
+.notas textarea{min-height:90px;border:1px solid #F1E2B8;border-radius:8px;padding:8px 10px;font:inherit;font-size:14px;background:#fff;resize:vertical}
+.ro-list{margin:0;padding-left:18px;display:grid;gap:4px}
+@media (max-width:900px){
+  .sf-head{display:none}
+  .sf-c .sf-row,.sf-f .sf-row{grid-template-columns:1fr 1fr}
+  .mk-grid{grid-template-columns:1fr 1fr}
+  .mkt-row{grid-template-columns:1fr}
+  .li-card{grid-template-columns:auto minmax(0,1fr)}
+  .li-card .li-del{grid-column:2;justify-self:start}
+}
+@media (max-width:1100px) and (min-width:701px){
+  .bmc{grid-template-columns:1fr 1fr;min-width:0}
+  .bmc .cell{grid-column:auto!important;grid-row:auto!important}
+}
+@media (max-width:1100px){
+  .bmc .c-segmentos{order:1}.bmc .c-proposta{order:2}.bmc .c-canais{order:3}.bmc .c-relacionamento{order:4}.bmc .c-receitas{order:5}
+  .bmc .c-atividades{order:6}.bmc .c-recursos{order:7}.bmc .c-parcerias{order:8}.bmc .c-custos{order:9}
+}
+/* impressão / PDF */
+#print-root{display:none}
+.pr{font-family:"Montserrat",system-ui,sans-serif;color:#24173A;font-size:10pt;line-height:1.45}
+.pr-page{break-after:page;page-break-after:always}
+.pr-page:last-child{break-after:auto;page-break-after:auto}
+.pr-land{page:land}
+.pr-head{display:flex;justify-content:space-between;align-items:center;padding-bottom:8px;margin-bottom:14px;border-bottom:3px solid #7030A0}
+.pr-head .w{height:26px}.pr-head .l{height:16px}
+.pr-kicker{font-size:7.5pt;letter-spacing:.1em;text-transform:uppercase;color:#7030A0;font-weight:700}
+.pr h1{font-size:26pt;color:#7030A0;margin:6px 0 10px;line-height:1.15}
+.pr h2{font-size:16pt;color:#7030A0;margin:2px 0 6px;line-height:1.2}
+.pr h3{font-size:11pt;color:#3D205E;margin:14px 0 6px}
+.pr-obj{margin:0 0 3px}
+.pr-meta{font-size:8.5pt;color:#4C4A55;margin:0 0 12px}
+.pr dl{margin:0;display:grid;gap:7px}
+.pr dt{font-size:7.5pt;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#7030A0}
+.pr dd{margin:2px 0 0;white-space:pre-wrap;background:#F4F4F6;border-radius:6px;padding:7px 10px;break-inside:avoid}
+.pr .pr-empty{color:#9A95A6;background:#fff;border:1px dashed #DDD8E6}
+.pr-checks{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:3px;font-size:9pt}
+.pr-checks li::before{content:"○  ";color:#9A95A6}
+.pr-checks li.ok::before{content:"✓  ";color:#1F7A4D;font-weight:700}
+.pr-etapa{break-inside:avoid-page;margin-bottom:16px;padding-top:6px;border-top:1px solid #E9E7EE}
+.pr-pend{font-size:9pt;color:#4C4A55;margin:4px 0}
+.pr-gate{background:#F3EBFD;border-radius:8px;padding:10px 12px;margin-top:10px;break-inside:avoid}
+.pr-cover{display:grid;align-content:center;min-height:240mm;gap:6px}
+.pr-cover .w{height:54px;margin-bottom:28px}
+.pr-cover .l{height:22px;margin-top:40px}
+.pr-cover .bar{height:6px;border-radius:3px;background:linear-gradient(90deg,#0C40B7,#7030A0,#A65BFE);width:120px;margin:10px 0}
+.pr-tbl{width:100%;border-collapse:collapse;font-size:9pt;margin-top:8px}
+.pr-tbl th,.pr-tbl td{text-align:left;padding:6px 8px;border-bottom:1px solid #E9E7EE}
+.pr-tbl th{color:#7030A0;font-size:7.5pt;letter-spacing:.06em;text-transform:uppercase}
+.pcv{display:grid;gap:4px}
+.pcell{border:1px solid #DDD8E6;border-radius:6px;padding:6px 8px;font-size:8.5pt;overflow:hidden}
+.pcell b{display:block;font-size:7.5pt;color:#3D205E;margin-bottom:3px}
+.pcell p{margin:0;white-space:pre-wrap}
+.pbmc{grid-template-columns:repeat(10,1fr);grid-template-rows:52mm 52mm 34mm}
+.pbmc .c-proposta,.pemp .c-dores,.pemp .c-ganhos{background:#F3EBFD}
+.pemp{grid-template-columns:repeat(4,1fr);grid-auto-rows:minmax(40mm,auto)}
+.pemp .c-dores,.pemp .c-ganhos{grid-column:span 2}
+.pvpc{grid-template-columns:1fr 1fr;gap:10px}
+.pvpc>div{display:grid;gap:4px;align-content:start}
+.pvpc .pcell{min-height:36mm}
+.pr .sf-ro{margin:0;padding-left:16px}
+.pr-mini{width:100%;border-collapse:collapse;font-size:8.5pt}
+.pr-mini th,.pr-mini td{text-align:left;padding:4px 6px;border-bottom:1px solid #E9E7EE;vertical-align:top}
+.pr-mini th{color:#7030A0;font-size:7pt;text-transform:uppercase;letter-spacing:.05em}
+.pvpc h4{font-size:7.5pt;letter-spacing:.08em;text-transform:uppercase;color:#7030A0;margin:0 0 2px}
+@page{size:A4;margin:14mm}
+@page land{size:A4 landscape;margin:10mm}
+@media print{
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body.printing>*:not(#print-root){display:none!important}
+  body.printing #print-root{display:block}
+  body.printing{background:#fff}
+}
 
 .checks{display:grid}
 .ck{display:flex;gap:12px;align-items:flex-start;padding:10px 2px;cursor:pointer;border-bottom:1px solid #E9E7EE;color:var(--ink)}
@@ -372,6 +495,7 @@ input,textarea{font-family:inherit;font-size:15px;color:var(--ink)}
 <div class="gfoot" aria-hidden="true"></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div class="savebar" id="savebar" role="status" aria-live="polite"></div>
+<div id="print-root"></div>
 
 <script>
 const C = {
@@ -517,7 +641,7 @@ const C = {
      "dims": [
       "01"
      ],
-     "tempo": "2 dias",
+     "tempo": "1 semana",
      "metodo": {
       "n": "Business Model Canvas",
       "para": "Quadro de uma página que descreve como o negócio cria, entrega e captura valor, em 9 blocos. Nesta fase, cada bloco é uma aposta, não uma certeza."
@@ -548,7 +672,7 @@ const C = {
      "dims": [
       "01"
      ],
-     "tempo": "2 dias",
+     "tempo": "1 semana",
      "obj": "Ter as 3 hipóteses mais arriscadas do negócio escritas, cada uma com o resultado que a derruba.",
      "passos": [
       "Escrever o problema em 1 ou 2 frases, sem citar a solução.",
@@ -575,8 +699,11 @@ const C = {
        "O que você ainda não sabe."
       ],
       [
-       "Hipóteses críticas e o que derruba cada uma",
-       "Acreditamos que... Derrubada se..."
+       "Hipóteses críticas",
+       "Uma hipótese por item, com o resultado que a derruba.",
+       {
+        "tipo": "hipoteses"
+       }
       ]
      ],
      "checks": [
@@ -591,64 +718,14 @@ const C = {
       "para": "A Matriz CSD separa o que você sabe com evidência (certezas), o que acredita sem prova (suposições) e o que não sabe (dúvidas). As suposições mais arriscadas viram hipóteses para testar."
      },
      "origem": "F1.2 Problema · F1.5 Matriz CSD · F1.6 Hipóteses"
-    },
-    {
-     "id": "1.3",
-     "t": "Alternativas e concorrência",
-     "dims": [
-      "01",
-      "03"
-     ],
-     "tempo": "4 dias",
-     "obj": "Saber o que o cliente usa hoje para resolver o problema e por que ele trocaria isso pela sua solução.",
-     "passos": [
-      "Listar como as pessoas resolvem o problema hoje, incluindo planilhas, WhatsApp e soluções improvisadas.",
-      "Pesquisar de 3 a 5 concorrentes diretos e 3 indiretos.",
-      "Ler avaliações e reclamações públicas sobre eles.",
-      "Escrever em 1 frase por que alguém trocaria a alternativa atual pela sua."
-     ],
-     "campos": [
-      [
-       "Como resolvem hoje",
-       "Ferramentas, soluções improvisadas ou nada."
-      ],
-      [
-       "Concorrentes diretos",
-       "Resolvem o mesmo problema do mesmo jeito. Com site."
-      ],
-      [
-       "Concorrentes indiretos",
-       "Resolvem o mesmo problema de outro jeito."
-      ],
-      [
-       "Reclamações dos clientes deles",
-       "O que as pessoas criticam nas alternativas."
-      ],
-      [
-       "Seu diferencial em 1 frase",
-       "Por que alguém escolheria você."
-      ]
-     ],
-     "checks": [
-      "Formas atuais de resolver mapeadas",
-      "Concorrentes diretos e indiretos listados",
-      "Reclamações sobre os concorrentes registradas",
-      "Diferencial escrito em 1 frase"
-     ],
-     "mentor": "Estratégia competitiva",
-     "metodo": {
-      "n": "Mapa competitivo",
-      "para": "Lista de tudo o que o cliente pode usar no lugar da sua solução: concorrentes diretos, indiretos e soluções improvisadas, inclusive não fazer nada."
-     },
-     "origem": "F1.9 Análise de Concorrência"
     }
    ],
    "gate": {
     "titulo": "Hipóteses definidas",
     "criterios": [
      "Business Model Canvas preenchido nos 9 blocos",
-     "3 hipóteses críticas, cada uma com o resultado que a derruba",
-     "Alternativas e concorrentes mapeados"
+     "Matriz CSD com certezas, suposições e dúvidas separadas",
+     "3 hipóteses críticas, cada uma com o resultado que a derruba"
     ],
     "decisoes": [
      [
@@ -696,8 +773,11 @@ const C = {
        "Empresas, associações, grupos, eventos."
       ],
       [
-       "Lista de 20",
-       "Nome · perfil · caminho de acesso"
+       "Lista de pessoas",
+       "Nome, perfil, caminho de acesso e situação.",
+       {
+        "tipo": "contatos"
+       }
       ],
       [
        "Quem pode indicar",
@@ -727,7 +807,7 @@ const C = {
      "tempo": "2 semanas",
      "obj": "Ter 10 ou mais entrevistas registradas e saber se a dor existe, com que frequência e o que o cliente já faz para resolver.",
      "passos": [
-      "Montar um roteiro de 5 a 7 perguntas sobre situações reais. Ex.: “Me conta a última vez que isso aconteceu. O que você fez?”",
+      "Montar um roteiro de 5 a 7 perguntas sobre situações reais. Ex.: “Me conta a última vez que isso aconteceu. O que você fez?” e “O que você usa hoje para resolver?”",
       "Agendar as conversas com a lista da 2.1. Espere resposta de metade dos convites.",
       "Conduzir as conversas sem apresentar a sua solução.",
       "Registrar as falas logo após cada conversa, com as palavras do entrevistado.",
@@ -753,6 +833,13 @@ const C = {
       [
        "Sinais de disposição de pagar",
        "Algo concreto: pediu preço, ofereceu piloto, já paga por uma alternativa."
+      ],
+      [
+       "Hipóteses da 1.2",
+       "Marque o que as entrevistas mostraram sobre cada hipótese.",
+       {
+        "tipo": "status-hip"
+       }
       ],
       [
        "Questionário (opcional)",
@@ -824,6 +911,57 @@ const C = {
     },
     {
      "id": "2.4",
+     "t": "Alternativas e concorrência",
+     "dims": [
+      "01",
+      "03"
+     ],
+     "tempo": "1 semana",
+     "obj": "Saber o que o cliente usa hoje para resolver o problema, quem são os concorrentes e por que ele trocaria isso pela sua solução.",
+     "passos": [
+      "Listar o que os entrevistados usam hoje para resolver o problema, incluindo planilhas, WhatsApp e soluções improvisadas.",
+      "Pesquisar de 3 a 5 concorrentes diretos e 3 indiretos.",
+      "Ler avaliações e reclamações públicas sobre eles.",
+      "Comparar com as entrevistas: o que falta nas alternativas atuais.",
+      "Escrever em 1 frase por que o cliente ideal trocaria a alternativa atual pela sua."
+     ],
+     "campos": [
+      [
+       "Como resolvem hoje",
+       "O que os entrevistados usam: ferramentas, soluções improvisadas ou nada."
+      ],
+      [
+       "Concorrentes diretos",
+       "Resolvem o mesmo problema do mesmo jeito. Com site."
+      ],
+      [
+       "Concorrentes indiretos",
+       "Resolvem o mesmo problema de outro jeito."
+      ],
+      [
+       "Reclamações dos clientes deles",
+       "O que as pessoas criticam nas alternativas."
+      ],
+      [
+       "Seu diferencial em 1 frase",
+       "Por que alguém escolheria você."
+      ]
+     ],
+     "checks": [
+      "Formas atuais de resolver mapeadas com base nas entrevistas",
+      "Concorrentes diretos e indiretos listados",
+      "Reclamações sobre os concorrentes registradas",
+      "Diferencial escrito em 1 frase"
+     ],
+     "mentor": "Estratégia competitiva",
+     "metodo": {
+      "n": "Mapa competitivo",
+      "para": "Lista de tudo o que o cliente pode usar no lugar da sua solução: concorrentes diretos, indiretos e soluções improvisadas, inclusive não fazer nada. Parte do que os entrevistados contaram."
+     },
+     "origem": "F1.9 Análise de Concorrência"
+    },
+    {
+     "id": "2.5",
      "t": "Tamanho da oportunidade",
      "dims": [
       "05",
@@ -835,7 +973,7 @@ const C = {
       "Estimar quantos clientes com o perfil da 2.3 existem no país. Fontes: IBGE, Sebrae, associações do setor, LinkedIn.",
       "Multiplicar pelo valor anual que cada um pagaria. Esse é o TAM.",
       "Fazer a mesma conta só para a região e o perfil que você consegue atender no início. Esse é o SAM.",
-      "Definir que fatia do SAM é realista conquistar em 3 anos e por quê. Esse é o SOM.",
+      "Definir que fatia do SAM é realista conquistar em 3 anos, considerando os concorrentes da 2.4, e por quê. Esse é o SOM.",
       "Registrar as fontes e premissas de cada número."
      ],
      "campos": [
@@ -849,11 +987,14 @@ const C = {
       ],
       [
        "TAM, SAM e SOM",
-       "Mercado total, mercado atendível e fatia capturável."
+       "Valor de cada um e como chegou nele.",
+       {
+        "tipo": "mercado"
+       }
       ],
       [
-       "Premissas e fontes",
-       "Como você chegou em cada número."
+       "Fontes",
+       "De onde vieram os números."
       ]
      ],
      "checks": [
@@ -875,7 +1016,8 @@ const C = {
      "10 ou mais entrevistas com pessoas do perfil",
      "6 ou mais descreveram a dor sem você sugerir",
      "A maioria já gasta tempo ou dinheiro tentando resolver",
-     "Cliente ideal definido com critérios objetivos"
+     "Cliente ideal definido com critérios objetivos",
+     "Alternativas e concorrentes mapeados com o que os entrevistados usam"
     ],
     "decisoes": [
      [
@@ -1077,8 +1219,8 @@ const C = {
      "tempo": "2 semanas",
      "obj": "Saber, com números, se o cliente dá um passo concreto pela solução: deixar contato, assinar uma carta de intenção ou pagar antecipado.",
      "passos": [
-      "Escolher o passo que vai pedir ao cliente. Quanto mais custa para ele, mais forte o sinal: contato, carta de intenção ou pagamento.",
-      "Montar o material: página com botão “Quero acesso”, oferta de pré-venda ou roteiro de abordagem.",
+      "Escolher o formato do teste. Quanto mais custa para o cliente, mais forte o sinal: contato, carta de intenção, pagamento ou uso de uma entrega manual.",
+      "Montar o material: página, carta, oferta de pré-venda ou o roteiro da entrega manual.",
       "Escrever, antes de começar, a meta e o número abaixo do qual você muda de rumo.",
       "Definir a duração e o mínimo de pessoas alcançadas. Ex.: 2 semanas e 100 visitantes, ou 30 abordagens.",
       "Rodar o teste e registrar os números.",
@@ -1099,11 +1241,11 @@ const C = {
        ]
       },
       "mkt": {
-       "t": "Teste os dois lados separadamente e comece pelo mais difícil, geralmente a oferta. Conte quantos fornecedores aceitam entrar antes de existir demanda garantida.",
+       "t": "Teste os dois lados separadamente e comece pelo mais difícil, geralmente a oferta. Conte quantos fornecedores aceitam entrar antes de existir demanda garantida. Um concierge funciona bem aqui: faça você mesmo a conexão entre os dois lados para os primeiros clientes.",
        "src": []
       },
       "serv": {
-       "t": "Pré-venda ou piloto pago. A média de fechamento em vendas B2B fica perto de 20%, e chega a 30% ou 40% quando a venda é para contatos conhecidos. Abaixo de 1 em cada 5 propostas aceitas, revise a oferta ou o público.",
+       "t": "Pré-venda ou piloto pago. A média de fechamento em vendas B2B fica perto de 20%, e chega a 30% ou 40% quando a venda é para contatos conhecidos. Abaixo de 1 em cada 5 propostas aceitas, revise a oferta ou o público. Se puder, entregue o serviço manualmente para 2 ou 3 clientes antes de definir o MVP (concierge).",
        "src": [
         "hub"
        ]
@@ -1111,7 +1253,7 @@ const C = {
      },
      "campos": [
       [
-       "Passo pedido e material",
+       "Formato do teste e material",
        "O que você pediu ao cliente e o link do material."
       ],
       [
@@ -1140,7 +1282,29 @@ const C = {
      "mentor": "Growth / Experimentação",
      "metodo": {
       "n": "Teste de demanda",
-      "para": "Você apresenta a solução como se ela já estivesse disponível e mede quantas pessoas dão o passo pedido. Pode ser uma página com botão de cadastro, uma oferta de pré-venda ou uma abordagem direta."
+      "para": "Você oferece a solução como se ela já existisse e mede quantas pessoas dão o passo pedido. Escolha o formato que combina com o seu modelo de negócio.",
+      "tipos": [
+       [
+        "Página de cadastro",
+        "página com botão “Quero acesso” que mede quantos deixam o contato."
+       ],
+       [
+        "Carta de intenção",
+        "documento em que o cliente declara que pretende comprar quando a solução existir."
+       ],
+       [
+        "Pré-venda",
+        "o cliente paga antes, com desconto ou condição especial de primeiro cliente."
+       ],
+       [
+        "Concierge",
+        "você entrega à mão, para 2 ou 3 clientes, o que o produto faria. Indicado para serviço, marketplace e B2B."
+       ],
+       [
+        "Mágico de Oz",
+        "o cliente usa uma tela simples, e você faz o trabalho por trás manualmente."
+       ]
+      ]
      },
      "origem": "F2.2 Planejamento de Experimentos · F2.3 Fake Door & Smoke Tests · F2.5 Métricas de Validação"
     }
@@ -1248,20 +1412,18 @@ const C = {
        "De 4 a 6 passos na tarefa principal."
       ],
       [
-       "Funcionalidades por passo",
-       "Passo · funcionalidades"
+       "Funcionalidades",
+       "Uma por linha, com o passo e a prioridade.",
+       {
+        "tipo": "features"
+       }
       ],
       [
-       "Must",
-       "O que entra no MVP."
-      ],
-      [
-       "Should e Could",
-       "O que pode vir depois."
-      ],
-      [
-       "Fora do MVP (Won’t)",
-       "E por quê."
+       "Resumo do MVP",
+       "Montado a partir das prioridades.",
+       {
+        "tipo": "moscow"
+       }
       ]
      ],
      "checks": [
@@ -1284,13 +1446,14 @@ const C = {
       "n": "Fluxo de telas e wireframes",
       "para": "O fluxo de telas mostra a ordem das telas na tarefa principal. O wireframe desenha cada tela em blocos simples, sem cor nem acabamento."
      },
-     "obj": "Ter o fluxo e os wireframes das telas do MVP, testados e prontos para orientar o desenvolvimento.",
+     "obj": "Ter o fluxo e os wireframes das telas do MVP, testados, e uma estimativa de custo e prazo para construir.",
      "passos": [
       "Desenhar o fluxo da tarefa principal, da primeira tela até o cliente perceber o valor.",
       "Fazer o wireframe de cada tela, só com as funcionalidades Must.",
       "Corrigir os pontos em que as pessoas travaram no teste da 3.3.",
       "Testar o fluxo com 3 pessoas do perfil.",
-      "Anotar em cada tela as regras que quem vai desenvolver precisa saber."
+      "Anotar em cada tela as regras que quem vai desenvolver precisa saber.",
+      "Pedir 2 orçamentos para construir os itens Must: desenvolvedor, agência ou ferramenta sem código."
      ],
      "campos": [
       [
@@ -1312,35 +1475,41 @@ const C = {
       [
        "Regras para o desenvolvimento",
        "O que quem vai desenvolver precisa saber."
+      ],
+      [
+       "Custo e prazo estimados do MVP",
+       "2 orçamentos: quem, valor e prazo."
       ]
      ],
      "checks": [
       "Fluxo da tarefa principal desenhado",
       "Wireframe de cada tela",
       "Travamentos do teste da 3.3 corrigidos",
-      "Fluxo testado com 3 pessoas do perfil"
+      "Fluxo testado com 3 pessoas do perfil",
+      "Custo e prazo do MVP estimados com 2 orçamentos"
      ],
-     "mentor": "UX / Design de produto",
+     "mentor": "UX / Design de produto e tecnologia",
      "origem": "Nova · F3.4 Jornada do Usuário (parte de telas)"
     },
     {
      "id": "4.4",
-     "t": "Preço de entrada e clientes-piloto",
+     "t": "Preço, custos e clientes-piloto",
      "dims": [
       "01",
       "02"
      ],
      "tempo": "1 semana",
      "metodo": {
-      "n": "Preço baseado em valor e clientes-piloto",
-      "para": "O preço parte do valor que a solução gera para o cliente, e não do custo. Clientes-piloto são os primeiros a usar o MVP, pagando ou com um compromisso formal."
+      "n": "Preço baseado em valor e margem por cliente",
+      "para": "O preço parte do valor que a solução gera para o cliente, e não do custo. A margem por cliente é o preço menos o que custa atender esse cliente. Clientes-piloto são os primeiros a usar o MVP, pagando ou com um compromisso formal."
      },
-     "obj": "Ter o preço da primeira versão definido e pelo menos 3 clientes-piloto comprometidos.",
+     "obj": "Ter o preço da primeira versão, o custo para atender cada cliente e pelo menos 3 clientes-piloto comprometidos.",
      "passos": [
       "Estimar o valor que a solução gera para o cliente: tempo, dinheiro ou risco evitado.",
       "Escolher o modelo de cobrança e um preço de partida.",
+      "Calcular quanto custa atender 1 cliente por mês (pessoas, ferramentas, infraestrutura) e conferir se a margem é positiva.",
       "Apresentar o preço a pelo menos 5 interessados do teste da 3.4.",
-      "Fechar o compromisso dos pilotos: pré-venda, desconto de fundador ou carta de intenção.",
+      "Fechar o compromisso dos pilotos: pré-venda, desconto de fundador ou carta de intenção. Se fizer sentido, comece com entrega manual.",
       "Combinar com cada piloto o que ele recebe e o que você precisa dele: uso e retorno."
      ],
      "ref": {
@@ -1381,12 +1550,21 @@ const C = {
       [
        "Acordo com os pilotos",
        "O que recebem e o que você precisa deles."
+      ],
+      [
+       "Custo para atender 1 cliente",
+       "Pessoas, ferramentas e infraestrutura, por mês."
+      ],
+      [
+       "Margem por cliente",
+       "Preço menos custo para atender."
       ]
      ],
      "checks": [
       "Preço apresentado a pelo menos 5 interessados",
       "Pelo menos 3 clientes-piloto comprometidos",
-      "Acordo com os pilotos registrado"
+      "Acordo com os pilotos registrado",
+      "Custo por cliente calculado e margem positiva"
      ],
      "mentor": "Pricing / Vendas",
      "origem": "F3.3 Pricing & Modelo de Receita · F3.6 Primeiros Clientes"
@@ -1398,7 +1576,8 @@ const C = {
      "Business Model Canvas revisto com evidências",
      "Features do MVP priorizadas, só com os Must",
      "Telas do fluxo principal desenhadas e testadas",
-     "Preço de entrada definido e 3 ou mais clientes-piloto comprometidos"
+     "Preço de entrada definido e 3 ou mais clientes-piloto comprometidos",
+     "Custo do MVP estimado e margem por cliente positiva"
     ],
     "decisoes": [
      [
@@ -1474,7 +1653,7 @@ let saveT = null;
 function save(){ if (!U || !AUTH) return; setSaving("Salvando..."); clearTimeout(saveT); saveT = setTimeout(persist, 700); }
 async function persist(){
   if (!U || !AUTH) return;
-  const row = {user_id:AUTH.id, email:AUTH.email, nome:U.name, startup:U.startup, modelo:U.modelo, fase:U.fase, dados:{v:3, e:U.e||{}, g:U.g||{}}, updated_at:new Date().toISOString()};
+  const row = {user_id:AUTH.id, email:AUTH.email, nome:U.name, startup:U.startup, modelo:U.modelo, fase:U.fase, dados:{v:5, e:U.e||{}, g:U.g||{}, t:U.t||{}}, updated_at:new Date().toISOString()};
   const { error } = await SB.from("progresso").upsert(row);
   setSaving(error ? "Não foi possível salvar. Verifique a conexão e tente de novo." : "Salvo", !!error);
 }
@@ -1503,14 +1682,45 @@ function migrar(d){
     if (e["3.4"] && e["3.4"].f){ e["3.4"].f[0] = [m32, h34].filter(Boolean).join("\n"); }
     ["3.2","3.3","3.4"].forEach(id => { if (e[id]){ e[id].c = []; if (e[id].status === "ok") e[id].status = "and"; } });
   }
-  d.v = 3; d.e = e;
-  return {v:3, e, g:d.g||{}};
+  const g = d.g || {};
+  if (v0 < 5){
+    // v5: concorrência vai para a Fase 2 (1.3 vira 2.4, 2.4 vira 2.5) e campos estruturados
+    const o13 = e["1.3"], o24 = e["2.4"];
+    delete e["1.3"]; delete e["2.4"];
+    if (o24) e["2.5"] = o24;
+    if (o13) e["2.4"] = o13;
+    if (v0 === 4 && e["2.3"] && Array.isArray(e["2.3"].c) && e["2.3"].c.length > 2) e["2.3"].c.splice(2, 1);
+    const nota = (id, idxs, labels) => { const x = e[id]; if (!x || !x.f) return;
+      const parts = idxs.map((i,k) => x.f[i] ? `${labels[k]}:\n${x.f[i]}` : "").filter(Boolean);
+      if (parts.length) x.notas = [x.notas, ...parts].filter(Boolean).join("\n\n");
+      idxs.forEach(i => { delete x.f[i]; }); };
+    nota("1.2", [4], ["Hipóteses críticas"]);
+    nota("2.1", [1], ["Lista de 20"]);
+    if (e["2.2"] && e["2.2"].f && e["2.2"].f[5]){ e["2.2"].f[6] = e["2.2"].f[5]; delete e["2.2"].f[5]; }
+    nota("2.5", [2], ["TAM, SAM e SOM"]);
+    nota("4.2", [1,2,3,4], ["Funcionalidades por passo","Must","Should e Could","Fora do MVP"]);
+    if (g[1] && g[1].c){ const c = g[1].c; g[1].c = [!!c[0], false, !!c[1]]; }
+  }
+  d.v = 5; d.e = e; d.g = g;
+  return {v:5, e, g, t:d.t||{}};
 }
 // Decisões de gate: as do consultor valem; decisões antigas registradas pela própria startup ficam como fallback.
 function gatesDe(cons, g){
   const out = {}; Object.entries(g || {}).forEach(([n,x]) => { if (x && x.dec) out[n] = {dec:x.dec, nota:"", at:null}; });
   Object.entries((cons && cons.gates) || {}).forEach(([n,x]) => { if (x && x.dec) out[n] = x; });
   return out;
+}
+function migrarCons(c){
+  c = c || {};
+  if ((c.v || 0) < 5){
+    const m = c.com || {}, o13 = m["1.3"], o24 = m["2.4"];
+    delete m["1.3"]; delete m["2.4"];
+    if (o24) m["2.5"] = o24;
+    if (o13) m["2.4"] = o13;
+    if (c.com) c.com = m;
+    c.v = 5;
+  }
+  return c;
 }
 function faseDe(cons, gl){
   const g = gatesDe(cons, gl); let f = 1;
@@ -1520,7 +1730,7 @@ function faseDe(cons, gl){
 let CONS = {}, consAt = 0;
 async function loadCons(uid){
   const { data } = await SB.from("consultoria").select("*").eq("user_id", uid).maybeSingle();
-  CONS = (data && data.dados) || {}; consAt = Date.now();
+  CONS = migrarCons(data && data.dados); consAt = Date.now();
   if (U){ const f = faseDe(CONS, U.g); if (U.fase !== f){ U.fase = f; save(); } }
 }
 async function refreshCons(){
@@ -1533,10 +1743,10 @@ async function loadUser(user){
   const { data } = await SB.from("progresso").select("*").eq("user_id", user.id).maybeSingle();
   if (data){
     const d = migrar(data.dados);
-    U = {name:data.nome||"", email:data.email||user.email, startup:data.startup||"", modelo:data.modelo||"saas", fase:data.fase||1, e:d.e||{}, g:d.g||{}};
+    U = {name:data.nome||"", email:data.email||user.email, startup:data.startup||"", modelo:data.modelo||"saas", fase:data.fase||1, e:d.e||{}, g:d.g||{}, t:d.t||{}};
   } else {
     const m = user.user_metadata || {};
-    U = {name:m.name||"", email:user.email, startup:m.startup||"", modelo:m.modelo||"saas", fase:1, e:{}, g:{}};
+    U = {name:m.name||"", email:user.email, startup:m.startup||"", modelo:m.modelo||"saas", fase:1, e:{}, g:{}, t:{}};
     await persist();
   }
   const a = await SB.from("admins").select("email").eq("email", (user.email||"").toLowerCase()).maybeSingle();
@@ -1566,6 +1776,7 @@ const STL = {nao:["st-nao","Não iniciada"], and:["st-and","Em andamento"], ok:[
 function chip(st){ const [c,l] = STL[st]; return `<span class="chip ${c}">${l}</span>`; }
 
 const IC = {
+  expand:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>`,
   map:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/></svg>',
   people:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5"/><circle cx="17.5" cy="9" r="2.5"/><path d="M17 14.5c2.4.2 4 1.8 4.5 4.5"/></svg>',
   user:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="11" r="2.5"/><path d="M5.5 17c.6-1.8 1.9-2.8 3.5-2.8s2.9 1 3.5 2.8M15 10h4M15 14h3"/></svg>',
@@ -1701,7 +1912,7 @@ function srcLinks(keys){ return (keys||[]).map(k=>`<a href="${C.fontes[k][1]}" t
 function canvasHTML(e, s, u){
   const from = e.canvasFrom ? est(u, e.canvasFrom).cv : null;
   const ph = (k, d) => from && from[k] ? `Na etapa ${e.canvasFrom}: ${from[k]}` : d;
-  const cell = ([k,l,d], cls) => `<div class="cell ${cls||""}"><label for="cv-${e.id}-${k}">${esc(l)}</label><textarea id="cv-${e.id}-${k}" data-cv="${k}" placeholder="${esc(ph(k,d))}">${esc(s.cv[k]||"")}</textarea></div>`;
+  const cell = ([k,l,d], cls) => `<div class="cell ${cls||""}"><label for="cv-${e.id}-${k}">${esc(l)}</label><button class="cv-exp" data-act="cvexp" data-v="${k}" aria-label="Abrir ${esc(l)} em tela cheia" title="Abrir em tela cheia">${IC.expand}</button><textarea id="cv-${e.id}-${k}" data-cv="${k}" placeholder="${esc(ph(k,d))}">${esc(s.cv[k]||"")}</textarea></div>`;
   if (e.canvas === "bmc"){
     const hint = e.canvasFrom ? `<p class="cv-hint">O que você escreveu na etapa ${e.canvasFrom} aparece em cinza. Reescreva cada bloco com o que as fases anteriores provaram.</p>` : `<p class="cv-hint">Uma ideia por linha. Marque com * o que você tem menos certeza.</p>`;
     return `<section class="block"><h2>Seu Business Model Canvas</h2>${hint}<div class="cv-scroll"><div class="bmc">${C.bmc.map(b=>cell(b,"c-"+b[0])).join("")}</div></div></section>`;
@@ -1717,6 +1928,88 @@ function canvasHTML(e, s, u){
   return "";
 }
 
+/* ---------- campos estruturados ---------- */
+const SIT = ["Na lista","Convidado","Agendado","Entrevistado","Sem resposta"];
+const PRI = ["Must","Should","Could","Won’t"];
+const HST = [["testar","A testar"],["validada","Validada"],["refutada","Refutada"],["inconclusiva","Inconclusiva"]];
+const MKT = [["tam","TAM","Mercado total"],["sam","SAM","Parte que você consegue atender"],["som","SOM","Fatia realista em 3 anos"]];
+const uid6 = () => Math.random().toString(36).slice(2, 8);
+function hipsDe(E){ const x = E && E["1.2"]; const i = findEtapa("1.2").campos.findIndex(c => c[2] && c[2].tipo === "hipoteses"); return (x && x.l && x.l[i]) || []; }
+function hasData(x){ return !!x && ((x.f && Object.values(x.f).some(Boolean)) || (x.cv && Object.values(x.cv).some(v => v && String(v).trim())) || !!x.ev || !!x.notas || (x.l && Object.values(x.l).some(v => Array.isArray(v) ? v.length : v && Object.keys(v).length))); }
+function opt(list, v){ return list.map(o => { const [k,l] = Array.isArray(o) ? o : [o,o]; return `<option value="${esc(k)}" ${v===k?"selected":""}>${esc(l)}</option>`; }).join(""); }
+function fieldHTML(e, s, u, i){
+  const [l, p, x] = e.campos[i];
+  if (!x) return `<div class="field"><label for="f-${e.id}-${i}">${esc(l)}</label><textarea class="textarea" id="f-${e.id}-${i}" data-f="${i}" placeholder="${esc(p)}">${esc(s.f[i]||"")}</textarea></div>`;
+  s.l = s.l || {};
+  const head = `<label>${esc(l)}</label><span class="small">${esc(p)}</span>`;
+  if (x.tipo === "hipoteses"){
+    const L = s.l[i] || [];
+    return `<div class="field sf">${head}${L.map((r,k) => `<div class="li-card"><span class="li-n">H${k+1}</span><div class="li-body">
+        <label for="h-${k}">Hipótese</label><textarea id="h-${k}" data-l="${i}" data-row="${k}" data-k="h" placeholder="Acreditamos que [perfil] tem dificuldade com [problema] porque [motivo].">${esc(r.h||"")}</textarea>
+        <label for="hd-${k}">Derrubada se</label><input id="hd-${k}" data-l="${i}" data-row="${k}" data-k="d" value="${esc(r.d||"")}" placeholder="Ex.: menos de 6 em 10 relatam a dor sem você sugerir."></div>
+        <button class="li-del" data-act="ldel" data-v="${i}:${k}">Remover</button></div>`).join("")}
+      <button class="btn btn-ghost sf-add" data-act="ladd" data-v="${i}">+ Adicionar hipótese</button></div>`;
+  }
+  if (x.tipo === "contatos"){
+    const L = s.l[i] || [], cnt = k => L.filter(r => (r.s||SIT[0]) === k).length;
+    const sum = L.length ? `<p class="sf-sum"><b>${L.length}</b> pessoas · ${cnt("Convidado")+cnt("Agendado")+cnt("Entrevistado")} convidadas · ${cnt("Agendado")} agendadas · <b>${cnt("Entrevistado")}</b> entrevistadas</p>` : "";
+    return `<div class="field sf sf-c">${head}${sum}${L.length ? `<div class="sf-head"><span>Nome</span><span>Perfil</span><span>Caminho de acesso</span><span>Situação</span><span></span></div>` : ""}
+      ${L.map((r,k) => `<div class="sf-row"><input aria-label="Nome" data-l="${i}" data-row="${k}" data-k="n" value="${esc(r.n||"")}" placeholder="Nome"><input aria-label="Perfil" data-l="${i}" data-row="${k}" data-k="p" value="${esc(r.p||"")}" placeholder="Perfil"><input aria-label="Caminho de acesso" data-l="${i}" data-row="${k}" data-k="c" value="${esc(r.c||"")}" placeholder="Direto, indicação ou instituição"><select aria-label="Situação" data-l="${i}" data-row="${k}" data-k="s">${opt(SIT, r.s||SIT[0])}</select><button class="li-del" data-act="ldel" data-v="${i}:${k}">Remover</button></div>`).join("")}
+      <button class="btn btn-ghost sf-add" data-act="ladd" data-v="${i}">+ Adicionar pessoa</button></div>`;
+  }
+  if (x.tipo === "features"){
+    const L = s.l[i] || [];
+    return `<div class="field sf sf-f">${head}${L.length ? `<div class="sf-head"><span>Funcionalidade</span><span>Passo do usuário</span><span>Prioridade</span><span>Por quê</span><span></span></div>` : ""}
+      ${L.map((r,k) => `<div class="sf-row"><input aria-label="Funcionalidade" data-l="${i}" data-row="${k}" data-k="n" value="${esc(r.n||"")}" placeholder="Ex.: Cadastro de banca"><input aria-label="Passo do usuário" data-l="${i}" data-row="${k}" data-k="p" value="${esc(r.p||"")}" placeholder="Ex.: Passo 1"><select aria-label="Prioridade" data-l="${i}" data-row="${k}" data-k="m">${opt(PRI, r.m||"Must")}</select><input aria-label="Por quê" data-l="${i}" data-row="${k}" data-k="w" value="${esc(r.w||"")}" placeholder="Por que essa prioridade"><button class="li-del" data-act="ldel" data-v="${i}:${k}">Remover</button></div>`).join("")}
+      <button class="btn btn-ghost sf-add" data-act="ladd" data-v="${i}">+ Adicionar funcionalidade</button></div>`;
+  }
+  if (x.tipo === "moscow") return `<div class="field sf">${head}${moscowHTML(e, s)}</div>`;
+  if (x.tipo === "mercado"){
+    const M = s.l[i] || {};
+    return `<div class="field sf">${head}<div class="mkt">${MKT.map(([k,t,d]) => `<div class="mkt-row"><div class="t"><b>${t}</b><span>${d}</span></div><div class="li-body">
+      <input aria-label="${t} valor" data-l="${i}" data-mk="${k}" data-k="v" value="${esc((M[k]||{}).v||"")}" placeholder="Ex.: R$ 12 milhões por ano">
+      <textarea aria-label="${t} premissa" data-l="${i}" data-mk="${k}" data-k="p" placeholder="Como chegou nesse número.">${esc((M[k]||{}).p||"")}</textarea></div></div>`).join("")}</div></div>`;
+  }
+  if (x.tipo === "status-hip"){
+    const H = hipsDe(u.e), M = s.l[i] || {};
+    if (!H.length) return `<div class="field sf">${head}<div class="note">Escreva as hipóteses na etapa 1.2 para acompanhar aqui. <button class="btn-link" data-act="open" data-v="1.2">Abrir a 1.2</button></div></div>`;
+    return `<div class="field sf">${head}${H.map((h,k) => { const v = M[h.id] || {}; return `<div class="li-card"><span class="li-n">H${k+1}</span><div class="li-body">
+        <p>${esc(h.h || "Hipótese sem texto")}</p>${h.d ? `<span class="small">Derrubada se: ${esc(h.d)}</span>` : ""}
+        <label for="hs-${k}">O que as entrevistas mostraram</label><select id="hs-${k}" data-l="${i}" data-hid="${esc(h.id)}" data-k="st">${opt(HST, v.st||"testar")}</select>
+        <input aria-label="Evidência" data-l="${i}" data-hid="${esc(h.id)}" data-k="ev" value="${esc(v.ev||"")}" placeholder="Ex.: 7 de 10 relataram a dor sem sugestão."></div><span></span></div>`; }).join("")}</div>`;
+  }
+  return "";
+}
+function moscowHTML(e, s){
+  const fi = e.campos.findIndex(c => c[2] && c[2].tipo === "features"), L = ((s.l || {})[fi] || []).filter(r => r.n);
+  return `<div class="mk-grid">${PRI.map(pk => { const it = L.filter(r => (r.m||"Must") === pk);
+    return `<div class="mk-col ${pk==="Must"?"must":""}"><b>${pk === "Must" ? "Must · entra no MVP" : pk === "Won’t" ? "Won’t · fora agora" : pk}</b>${it.length ? `<ul>${it.map(r => `<li>${esc(r.n)}${pk==="Won’t" && r.w ? ` <span class="small">(${esc(r.w)})</span>` : ""}</li>`).join("")}</ul>` : `<span class="none">Nenhuma</span>`}</div>`; }).join("")}</div>`;
+}
+// versão de leitura (painel do consultor e PDF)
+function fieldRO(e, x, i, E){
+  const [l, , sp] = e.campos[i], s = x || {};
+  if (!sp) return s.f && s.f[i] ? esc(s.f[i]) : "";
+  const v = (s.l || {})[i];
+  if (sp.tipo === "hipoteses") return v && v.length ? `<ol class="ro-list sf-ro">${v.map(r => `<li>${esc(r.h||"")}${r.d ? `<br><span class="small">Derrubada se: ${esc(r.d)}</span>` : ""}</li>`).join("")}</ol>` : "";
+  if (sp.tipo === "contatos") return v && v.length ? `<table class="pr-mini"><thead><tr><th>Nome</th><th>Perfil</th><th>Caminho</th><th>Situação</th></tr></thead><tbody>${v.map(r => `<tr><td>${esc(r.n||"")}</td><td>${esc(r.p||"")}</td><td>${esc(r.c||"")}</td><td>${esc(r.s||SIT[0])}</td></tr>`).join("")}</tbody></table>` : "";
+  if (sp.tipo === "features") return v && v.length ? `<table class="pr-mini"><thead><tr><th>Funcionalidade</th><th>Passo</th><th>Prioridade</th><th>Por quê</th></tr></thead><tbody>${v.map(r => `<tr><td>${esc(r.n||"")}</td><td>${esc(r.p||"")}</td><td>${esc(r.m||"Must")}</td><td>${esc(r.w||"")}</td></tr>`).join("")}</tbody></table>` : "";
+  if (sp.tipo === "moscow"){ const fi = e.campos.findIndex(c => c[2] && c[2].tipo === "features"), L = ((s.l||{})[fi] || []).filter(r => r.n); return L.length ? PRI.map(pk => { const it = L.filter(r => (r.m||"Must") === pk).map(r => r.n); return it.length ? `<b>${pk}:</b> ${esc(it.join(", "))}` : ""; }).filter(Boolean).join("<br>") : ""; }
+  if (sp.tipo === "mercado") return v ? MKT.filter(([k]) => v[k] && (v[k].v || v[k].p)).map(([k,t]) => `<b>${t}:</b> ${esc(v[k].v||"")}${v[k].p ? `<br><span class="small">${esc(v[k].p)}</span>` : ""}`).join("<br>") : "";
+  if (sp.tipo === "status-hip"){ const H = hipsDe(E), M = v || {}; return H.length ? `<ol class="ro-list sf-ro">${H.map(h => { const m = M[h.id] || {}, st = HST.find(z => z[0] === (m.st||"testar")); return `<li>${esc(h.h||"")} <span class="hs-st hs-${st[0]}">${st[1]}</span>${m.ev ? `<br><span class="small">${esc(m.ev)}</span>` : ""}</li>`; }).join("")}</ol>` : ""; }
+  return "";
+}
+function cvModal(e, s, u){
+  if (!UI.cvExp) return "";
+  const all = [...(C.bmc||[]), ...(C.vpc||[]), ...(C.emp||[])];
+  const def = (C[e.canvas] || []).find(b => b[0] === UI.cvExp) || all.find(b => b[0] === UI.cvExp);
+  if (!def) return "";
+  const from = e.canvasFrom ? est(u, e.canvasFrom).cv : null;
+  const phv = from && from[def[0]] ? `Na etapa ${e.canvasFrom}: ${from[def[0]]}` : def[2];
+  return `<div class="modal" data-act="cvclose-bg"><div class="mbox" role="dialog" aria-modal="true" aria-labelledby="m-t">
+    <div class="mhead"><h3 id="m-t">${esc(def[1])}</h3><button class="btn btn-ghost" data-act="cvclose">Fechar</button></div>
+    <p class="cv-hint">Uma ideia por linha. Salva automaticamente.</p>
+    <textarea id="m-cv" data-cv="${def[0]}" placeholder="${esc(phv)}">${esc(s.cv[def[0]]||"")}</textarea></div></div>`;
+}
 function vEtapa(){
   const u = me(), e = findEtapa(UI.etapa), F = fase(e.fase), s = est(u, e.id);
   const idx = F.etapas.findIndex(x=>x.id===e.id), prev = F.etapas[idx-1], next = F.etapas[idx+1];
@@ -1725,7 +2018,7 @@ function vEtapa(){
   if (e.ref){ const r = e.ref[u.modelo]; const src = srcLinks(r.src);
     ref = `<div class="ref"><b>Referência para ${esc(C.modelos[u.modelo])}</b><p>${esc(r.t)}</p>${src?`<p class="src">Fonte: ${src}</p>`:""}</div>`; }
   const m = e.metodo;
-  const fields = e.campos.map(([l,p],i)=>`<div class="field"><label for="f-${e.id}-${i}">${esc(l)}</label><textarea class="textarea" id="f-${e.id}-${i}" data-f="${i}" placeholder="${esc(p)}">${esc(s.f[i]||"")}</textarea></div>`).join("");
+  const fields = e.campos.map((_, i) => fieldHTML(e, s, u, i)).join("") + (s.notas ? `<div class="notas"><b>Anotações anteriores</b><span class="small">Texto escrito antes da nova versão desta etapa. Use para preencher os campos acima e apague quando não precisar mais.</span><textarea data-notas="1">${esc(s.notas)}</textarea></div>` : "");
   const checks = e.checks.map((c,i)=>`<label class="ck"><input type="checkbox" data-c="${i}" ${s.c[i]?"checked":""}><span>${esc(c)}</span></label>`).join("");
   const action = s.status === "ok"
     ? `<div class="done-box">Etapa concluída.</div><button class="btn btn-ghost" data-act="reopen">Reabrir</button>`
@@ -1743,7 +2036,7 @@ function vEtapa(){
         <section class="block ins"><h2>Como fazer</h2><ol class="steps">${e.passos.map(p=>`<li><span>${esc(p)}</span></li>`).join("")}</ol>${nota}${ref}</section>`
     : `<button class="ins-bar" data-act="ins">Objetivo, metodologia e como fazer<span>Ver instruções</span></button>`;
   return `<div class="crumb"><button data-act="back">Fase ${F.n} · ${esc(F.nome)}</button><span>/</span><span>Etapa ${e.id}</span></div>
-    <div class="ehead"><span class="eyebrow">Etapa ${e.id}</span><h1>${esc(e.t)}</h1><div class="meta"><span>${esc(e.tempo)}</span><span id="st-chip">${chip(s.status)}</span></div></div>
+    <div class="ehead"><span class="eyebrow">Etapa ${e.id}</span><h1>${esc(e.t)}</h1><div class="meta"><span>${esc(e.tempo)}</span><span id="st-chip">${chip(s.status)}</span><button class="btn btn-ghost" data-act="pdf-etapa">Baixar PDF</button></div></div>
     <div class="egrid ${wide?"wide":""}">
       <div class="ecol">
         ${comCard}
@@ -1758,7 +2051,7 @@ function vEtapa(){
         </div>
       </div>
       <aside class="aside">${mentorCard("Travou nesta etapa?", e.mentor)}</aside>
-    </div>`;
+    </div>${cvModal(e, s, u)}`;
 }
 
 function vGate(){
@@ -1810,7 +2103,14 @@ function vProfile(){
       const gl = cd && cd.dec ? `<span class="chip st-ok">${esc((F.gate.decisoes.find(x=>x[0]===cd.dec)||[,""])[1])}</span>` : `<span class="chip st-nao">Gate pendente</span>`;
       return `<div class="pg-row"><span><b>Fase ${F.n}</b> · ${esc(F.nome)}</span><div class="progress"><i style="width:${d/t*100}%"></i></div><span class="n">${d}/${t}</span>${gl}</div>`;
     }).join("");
-    return `<section class="block" style="max-width:720px"><h2>Progresso</h2><p><b>Fase ${u.fase} · ${esc(fase(u.fase).nome)}</b>. ${total} de ${TOTAL_ETAPAS} etapas concluídas.</p><div class="pg-rows">${rows}</div></section>`;
+    const t = u.t || {};
+    const tf = (k, l, ph) => `<div class="field"><label for="tm-${k}">${l}</label><textarea class="textarea" id="tm-${k}" data-tm="${k}" placeholder="${ph}">${esc(t[k]||"")}</textarea></div>`;
+    return `<section class="block" style="max-width:720px"><h2>Progresso</h2><p><b>Fase ${u.fase} · ${esc(fase(u.fase).nome)}</b>. ${total} de ${TOTAL_ETAPAS} etapas concluídas.</p><div class="pg-rows">${rows}</div>
+      <div class="row"><span class="small">Tudo o que você construiu, em um PDF organizado.</span><button class="btn btn-primary" data-act="pdf-all">Baixar jornada completa</button></div></section>
+      <section class="block" style="max-width:720px"><h2>Time</h2>
+        ${tf("socios","Sócios e papéis","Quem faz o quê. Ex.: Ana, produto e protótipo. Leo, vendas e entrevistas.")}
+        ${tf("horas","Horas por semana de cada um","Ex.: Ana 20h, Leo 10h.")}
+        ${tf("campo","Quem vai a campo","Quem faz as entrevistas, os testes e o contato com os pilotos.")}</section>`;
   })();
   const modelos = Object.entries(C.modelos).map(([k,v])=>`<label class="opt"><input type="radio" name="modelo" data-pfm="1" value="${k}" ${u.modelo===k?"checked":""}><span>${esc(v)}</span></label>`).join("");
   return `<div class="fhead"><span class="eyebrow">${IS_ADMIN ? "Minha conta" : "Minha startup"}</span><h2>${esc(IS_ADMIN ? u.name : u.startup)}</h2></div>
@@ -1834,7 +2134,9 @@ function rowStats(r){
   const gates = Object.keys(g).filter(k => g[k] && g[k].dec).map(Number).sort((a,b)=>a-b);
   const last = gates.length ? gates[gates.length-1] : null;
   const lastDec = last ? (fase(last).gate.decisoes.find(x => x[0] === g[last].dec) || [,""])[1] : "";
-  return {done, last, lastDec, fase: faseDe(cons, d.g)};
+  const fa = faseDe(cons, d.g), Fa = fase(fa);
+  const ready = !g[fa] && Fa.etapas.every(x => e[x.id] && e[x.id].status === "ok");
+  return {done, last, lastDec, fase: fa, ready};
 }
 let consT = {};
 function consSave(uid){
@@ -1850,13 +2152,13 @@ async function loadAdmin(){
   const { data, error } = await SB.from("progresso").select("*").order("updated_at", {ascending:false});
   const cres = await SB.from("consultoria").select("*");
   if (error || cres.error) UI.adminErr = "Não foi possível carregar as startups. Atualize a página.";
-  UI.adminCons = {}; (cres.data || []).forEach(x => { UI.adminCons[x.user_id] = x.dados || {}; });
+  UI.adminCons = {}; (cres.data || []).forEach(x => { UI.adminCons[x.user_id] = migrarCons(x.dados); });
   UI.adminRows = (data || []).filter(r => !AUTH || r.user_id !== AUTH.id);
   if (UI.view === "admin" || UI.view === "adminDetail") render();
 }
 function vAdmin(){
   if (UI.adminRows === null){ loadAdmin(); return `<div class="fhead"><span class="eyebrow">Painel do consultor</span><h2>Startups</h2><p>Carregando...</p></div>`; }
-  const rows = UI.adminRows;
+  const rows = [...UI.adminRows].sort((a,b) => (rowStats(b).ready - rowStats(a).ready) || (new Date(b.updated_at||0) - new Date(a.updated_at||0)));
   const ativos7 = rows.filter(r => r.updated_at && (Date.now() - new Date(r.updated_at)) < 7*864e5).length;
   const porFase = n => rows.filter(r => rowStats(r).fase === n).length;
   const stats = `<div class="stats">
@@ -1869,7 +2171,7 @@ function vAdmin(){
     return `<tr class="click" data-act="adm" data-v="${esc(r.user_id)}" tabindex="0">
       <td><b>${esc(r.startup || "Sem nome")}</b></td>
       <td>${esc(r.nome || "")}<br><span class="small">${esc(r.email || "")}</span></td>
-      <td>Fase ${st.fase} · ${esc(fase(st.fase).nome)}</td>
+      <td>Fase ${st.fase} · ${esc(fase(st.fase).nome)}${st.ready ? '<br><span class="chip st-ready">Pronta para o gate</span>' : ""}</td>
       <td class="num"><div class="mini-prog"><div class="progress"><i style="width:${pct}%"></i></div>${st.done}/${TOTAL_ETAPAS}</div></td>
       <td>${st.last ? `Gate ${st.last}: ${esc(st.lastDec)}` : `<span class="small">Nenhum</span>`}</td>
       <td class="num">${esc(fmtDate(r.updated_at))}</td></tr>`;
@@ -1885,17 +2187,22 @@ function vAdminDetail(){
   if (!r) return `<div class="crumb"><button data-act="go" data-v="admin">Startups</button></div><p>Startup não encontrada.</p>`;
   const d = migrar(r.dados), E = d.e, G = d.g, st = rowStats(r), cons = consOf(r.user_id);
   UI.adminDec = UI.adminDec || {};
+  const recent = x => x && x.at && (Date.now() - new Date(x.at)) < 7*864e5;
+  const nRecent = allEtapas().filter(e => recent(E[e.id])).length;
+  const mode = UI.admOpen || null;
   const fases = C.fases.map(F => {
     const et = F.etapas.map(e => {
       const s = E[e.id] || {}, status = s.status || "nao";
-      const fields = (e.campos || []).map(([l], i) => (s.f && s.f[i]) ? `<dt>${esc(l)}</dt><dd>${esc(s.f[i])}</dd>` : "").join("");
+      const filled = hasData(s);
+      const op = mode === "all" ? filled : mode === "recent" ? recent(s) : false;
+      const fields = (e.campos || []).map(([l], i) => { const h = fieldRO(e, s, i, E); return h ? `<dt>${esc(l)}</dt><dd>${h}</dd>` : ""; }).join("") + (s.notas ? `<dt>Anotações anteriores</dt><dd>${esc(s.notas)}</dd>` : "");
       const cvDef = e.canvas ? C[e.canvas] : [];
       const canvas = (cvDef || []).map(([k, l]) => (s.cv && s.cv[k]) ? `<dt>${esc(l)}</dt><dd>${esc(s.cv[k])}</dd>` : "").join("");
       const checks = e.checks.filter((_, i) => s.c && s.c[i]).length;
       const ev = s.ev ? `<dt>Evidência</dt><dd>${esc(s.ev)}</dd>` : "";
       const content = canvas + fields + ev;
       const cm = (cons.com || {})[e.id] || {};
-      return `<details><summary><span>${esc(e.id)} ${esc(e.t)}</span><span>${cm.t ? '<span class="chip st-com">Comentário</span> ' : ""}${chip(status)}</span></summary>
+      return `<details ${op ? "open" : ""}><summary><span>${esc(e.id)} ${esc(e.t)}${s.at ? ` <span class="upd">· atualizada ${esc(fmtDate(s.at))}</span>` : ""}</span><span>${cm.t ? '<span class="chip st-com">Comentário</span> ' : ""}${chip(status)}</span></summary>
         <p class="small" style="margin-top:8px">Critérios marcados: ${checks} de ${e.checks.length}</p>
         ${content ? `<dl>${content}</dl>` : `<p class="empty">Nada registrado ainda.</p>`}
         <div class="adm-com"><label for="com-${esc(e.id)}">Comentário para a startup</label><textarea class="textarea" id="com-${esc(e.id)}" data-com="${esc(e.id)}" placeholder="A startup vê este comentário no topo da etapa.">${esc(cm.t || "")}</textarea></div></details>`;
@@ -1914,7 +2221,81 @@ function vAdminDetail(){
   return `<div class="crumb"><button data-act="go" data-v="admin">Startups</button><span>/</span><span>${esc(r.startup || "")}</span></div>
     <div class="ehead"><span class="eyebrow">Fase ${st.fase} · ${esc(fase(st.fase).nome)}</span><h1>${esc(r.startup || "Sem nome")}</h1>
       <div class="meta"><span>${esc(r.nome || "")}</span><span>${esc(r.email || "")}</span><span>${esc(C.modelos[r.modelo] || "")}</span><span>${st.done} de ${TOTAL_ETAPAS} etapas concluídas</span><span>Atualizado ${esc(fmtDate(r.updated_at))}</span></div></div>
+    ${(() => { const t = d.t || {}; const it = [["Sócios e papéis", t.socios], ["Horas por semana", t.horas], ["Quem vai a campo", t.campo]].filter(x => x[1]);
+      return it.length ? `<section class="ro team"><h3>Time</h3><dl>${it.map(([l,v]) => `<dt>${l}</dt><dd>${esc(v)}</dd>`).join("")}</dl></section>` : ""; })()}
+    <div class="adm-tools"><span class="small">${nRecent} etapa${nRecent===1?"":"s"} atualizada${nRecent===1?"":"s"} nos últimos 7 dias</span>
+      <button class="btn btn-ghost" data-act="admopen" data-v="recent">Abrir atualizadas</button><button class="btn btn-ghost" data-act="admopen" data-v="all">Abrir todas</button><button class="btn btn-ghost" data-act="admopen" data-v="none">Fechar todas</button><button class="btn btn-primary" data-act="pdf-adm">Baixar jornada</button></div>
     ${fases}`;
+}
+
+/* ---------- PDF (impressão) ---------- */
+const ST_LABEL = {nao:"Não iniciada", and:"Em andamento", ok:"Concluída"};
+function prHead(){ return `<div class="pr-head"><img class="w" src="${IMG.wmDark}" alt="Growth Start"><img class="l" src="${IMG.logoDark}" alt="Hotmilk e PUCPR"></div>`; }
+function prCanvas(e, s){
+  const cv = s.cv || {}, cell = ([k,l]) => `<div class="pcell c-${k}"><b>${esc(l)}</b><p>${esc(cv[k]||"")}</p></div>`;
+  if (e.canvas === "bmc") return `<div class="pcv pbmc">${C.bmc.map(cell).join("")}</div>`;
+  if (e.canvas === "emp") return `<div class="pcv pemp">${C.emp.map(cell).join("")}</div>`;
+  if (e.canvas === "vpc") return `<div class="pcv pvpc"><div><h4>Mapa de valor</h4>${C.vpc.slice(0,3).map(cell).join("")}</div><div><h4>Perfil do cliente</h4>${C.vpc.slice(3).map(cell).join("")}</div></div>`;
+  return "";
+}
+function hasCanvas(s){ return s.cv && Object.values(s.cv).some(x => x && x.trim()); }
+function prFields(e, s, E){
+  const dl = e.campos.map(([l], i) => { const h = fieldRO(e, s, i, E); return `<dt>${esc(l)}</dt>${h ? `<dd>${h}</dd>` : `<dd class="pr-empty">Não preenchido</dd>`}`; }).join("")
+    + (s.notas ? `<dt>Anotações anteriores</dt><dd>${esc(s.notas)}</dd>` : "")
+    + (s.ev ? `<dt>Evidência</dt><dd>${esc(s.ev)}</dd>` : "");
+  const ck = `<ul class="pr-checks">${e.checks.map((c,i) => `<li class="${s.c && s.c[i] ? "ok" : ""}">${esc(c)}</li>`).join("")}</ul>`;
+  return (e.campos.length || s.ev ? `<dl>${dl}</dl>` : "") + `<h3>Critério de concluído</h3>${ck}`;
+}
+function prEtapaPages(e, s, title, E){
+  const F = fase(e.fase || +String(e.id).split(".")[0]);
+  const top = `${prHead()}<div class="pr-kicker">${esc(title)} · Fase ${F.n} · ${esc(F.nome)}</div><h2>${esc(e.id)} ${esc(e.t)}</h2>
+    <p class="pr-obj"><b>Objetivo:</b> ${esc(e.obj)}</p><p class="pr-meta">Metodologia: ${esc(e.metodo.n)} · Situação: ${ST_LABEL[s.status||"nao"]}</p>`;
+  if (e.canvas){
+    const more = e.campos.length || s.ev;
+    return `<section class="pr-page pr-land">${top}${prCanvas(e, s)}</section>${more ? `<section class="pr-page">${prHead()}<div class="pr-kicker">${esc(title)} · Fase ${F.n} · ${esc(F.nome)}</div><h2>${esc(e.id)} ${esc(e.t)}</h2>${prFields(e, s, E)}</section>` : ""}`;
+  }
+  return `<section class="pr-page">${top}${prFields(e, s, E)}</section>`;
+}
+function doPrint(html, docTitle){
+  const root = document.getElementById("print-root");
+  root.innerHTML = `<div class="pr">${html}</div>`;
+  const old = document.title; document.title = docTitle;
+  document.body.classList.add("printing");
+  const done = () => { document.body.classList.remove("printing"); root.innerHTML = ""; document.title = old; window.removeEventListener("afterprint", done); };
+  window.addEventListener("afterprint", done);
+  const imgs = [...root.querySelectorAll("img")].filter(i => !i.complete);
+  Promise.all(imgs.map(i => new Promise(r => { i.onload = i.onerror = r; }))).then(() => setTimeout(() => window.print(), 50));
+}
+function printEtapa(u, e){
+  const s = est(u, e.id);
+  doPrint(prEtapaPages(e, s, u.startup || "Growth Start", u.e), `Growth Start - ${u.startup || ""} - Etapa ${e.id}`);
+}
+function printJornada(u, cons){
+  const E = u.e || {}, G = u.g || {}, gd = gatesDe(cons, G), hoje = new Date().toLocaleDateString("pt-BR");
+  const fa = faseDe(cons, G), total = allEtapas().filter(e => E[e.id] && E[e.id].status === "ok").length;
+  const cover = `<section class="pr-page"><div class="pr-cover"><img class="w" src="${IMG.wmDark}" alt="Growth Start"><div class="pr-kicker">Jornada Growth Start</div>
+    <h1>${esc(u.startup || "Sua startup")}</h1><div class="bar"></div><p>${esc(u.name || "")}${u.email ? " · " + esc(u.email) : ""}</p>
+    <p>${esc(C.modelos[u.modelo] || "")}</p><p>Fase ${fa} · ${esc(fase(fa).nome)} · ${total} de ${TOTAL_ETAPAS} etapas concluídas</p><p>Gerado em ${hoje}</p>
+    <img class="l" src="${IMG.logoDark}" alt="Hotmilk e PUCPR"></div></section>`;
+  const t = u.t || {}, team = [["Sócios e papéis", t.socios], ["Horas por semana", t.horas], ["Quem vai a campo", t.campo]].filter(x => x[1]);
+  const resumo = `<section class="pr-page">${prHead()}<div class="pr-kicker">Resumo</div><h2>Progresso por fase</h2>
+    <table class="pr-tbl"><thead><tr><th>Fase</th><th>Etapas concluídas</th><th>Gate</th></tr></thead><tbody>${C.fases.map(F => {
+      const d = F.etapas.filter(e => E[e.id] && E[e.id].status === "ok").length, g = gd[F.n];
+      return `<tr><td>Fase ${F.n} · ${esc(F.nome)}</td><td>${d} de ${F.etapas.length}</td><td>${g ? esc((F.gate.decisoes.find(x => x[0] === g.dec) || [,""])[1]) : "Pendente"}</td></tr>`; }).join("")}</tbody></table>
+    ${team.length ? `<h3>Time</h3><dl>${team.map(([l,v]) => `<dt>${l}</dt><dd>${esc(v)}</dd>`).join("")}</dl>` : ""}</section>`;
+  const fases = C.fases.map(F => {
+    const started = F.etapas.filter(e => E[e.id] && (E[e.id].status !== "nao" || hasData(E[e.id])));
+    const pend = F.etapas.filter(e => !started.includes(e));
+    const pages = started.map(e => prEtapaPages(e, E[e.id], u.startup || "Growth Start", E)).join("");
+    const g = G[F.n] || {}, dec = gd[F.n];
+    const gate = `<section class="pr-page">${prHead()}<div class="pr-kicker">Fase ${F.n} · ${esc(F.nome)}</div><h2>Gate · ${esc(F.gate.titulo)}</h2>
+      <ul class="pr-checks">${F.gate.criterios.map((c,i) => `<li class="${g.c && g.c[i] ? "ok" : ""}">${esc(c)}</li>`).join("")}</ul>
+      ${g.just ? `<h3>Números da startup</h3><dl><dd>${esc(g.just)}</dd></dl>` : ""}
+      <div class="pr-gate"><b>Decisão:</b> ${dec ? esc((F.gate.decisoes.find(x => x[0] === dec.dec) || [,""])[1]) : "Pendente"}</div>
+      ${pend.length ? `<h3>Etapas não iniciadas</h3>${pend.map(e => `<p class="pr-pend">${esc(e.id)} ${esc(e.t)}</p>`).join("")}` : ""}</section>`;
+    return pages + gate;
+  }).join("");
+  doPrint(cover + resumo + fases, `Growth Start - ${u.startup || ""} - Jornada completa`);
 }
 
 /* ---------- events ---------- */
@@ -1923,12 +2304,26 @@ document.addEventListener("click", ev => {
   const a = b.dataset.act, v = b.dataset.v, u = me();
   const keep = () => { const y = window.scrollY; render(); window.scrollTo(0,y); };
   if (a==="tab"){ UI.authTab = v; render(); }
+  else if (a==="cvexp"){ UI.cvExp = v; keep(); setTimeout(()=>{ const t = document.getElementById("m-cv"); if (t){ t.focus(); t.setSelectionRange(t.value.length, t.value.length); } }, 30); }
+  else if (a==="cvclose" || (a==="cvclose-bg" && ev.target === b)){ UI.cvExp = null; keep(); }
+  else if (a==="admopen"){ UI.admOpen = v; keep(); }
+  else if (a==="ladd"){
+    const s = est(u, UI.etapa), i = v; s.l = s.l || {}; s.l[i] = s.l[i] || [];
+    const tp = findEtapa(UI.etapa).campos[i][2].tipo;
+    s.l[i].push(tp === "hipoteses" ? {id: uid6(), h:"", d:""} : tp === "contatos" ? {n:"", p:"", c:"", s:SIT[0]} : {n:"", p:"", m:"Must", w:""});
+    touch(s); save(); keep();
+    const ins = document.querySelectorAll(`[data-l="${i}"][data-row="${s.l[i].length-1}"]`); if (ins[0]) ins[0].focus();
+  }
+  else if (a==="ldel"){ const [i,k] = v.split(":"), s = est(u, UI.etapa); if (s.l && s.l[i]){ s.l[i].splice(+k, 1); touch(s); save(); keep(); } }
+  else if (a==="pdf-etapa"){ printEtapa(u, findEtapa(UI.etapa)); }
+  else if (a==="pdf-all"){ printJornada(u, CONS); }
+  else if (a==="pdf-adm"){ const r = UI.adminRows.find(x => x.user_id === UI.adminSel), d = migrar(r.dados); printJornada({name:r.nome, startup:r.startup, modelo:r.modelo, email:r.email, e:d.e, g:d.g, t:d.t}, consOf(r.user_id)); }
   else if (a==="logout"){ clearTimeout(saveT); SB.auth.signOut().finally(()=>{ AUTH=null; U=null; IS_ADMIN=false; UI = {...UI, view:"auth", authTab:"login", viewFase:null, adminRows:null, adminSel:null}; render(); }); }
-  else if (a==="adm"){ UI.adminSel = v; UI.view = "adminDetail"; render(); }
+  else if (a==="adm"){ UI.adminSel = v; UI.admOpen = null; UI.view = "adminDetail"; render(); }
   else if (a==="admreload"){ UI.adminRows = null; render(); }
   else if (a==="go"){ UI.view = v; if (v==="journey") UI.viewFase = UI.viewFase || u.fase; if (v==="admin") UI.adminRows = null; render(); refreshCons(); }
   else if (a==="vf"){ UI.viewFase = +v; keep(); }
-  else if (a==="open"){ UI.etapa = v; UI.viewFase = findEtapa(v).fase; UI.view="etapa"; render(); refreshCons(); }
+  else if (a==="open"){ UI.cvExp = null; UI.etapa = v; UI.viewFase = findEtapa(v).fase; UI.view="etapa"; render(); refreshCons(); }
   else if (a==="ins"){ UI.ins = UI.ins || {}; const s = est(u, UI.etapa); UI.ins[UI.etapa] = !(UI.ins[UI.etapa] ?? (s.status === "nao")); keep(); }
   else if (a==="adec"){ const [n,k] = v.split(":"); UI.adminDec = UI.adminDec || {}; UI.adminDec[n] = k; keep(); }
   else if (a==="agsave"){
@@ -1944,12 +2339,23 @@ document.addEventListener("click", ev => {
   else if (a==="gate"){ UI.gate = +v; UI.view="gate"; render(); refreshCons(); }
 });
 
+document.addEventListener("keydown", ev => { if (ev.key === "Escape" && UI.cvExp){ UI.cvExp = null; const y = window.scrollY; render(); window.scrollTo(0, y); } });
 document.addEventListener("input", ev => {
   const t = ev.target, u = me(); if (!u) return;
-  if (t.dataset.f !== undefined){ const s = est(u, UI.etapa); s.f[t.dataset.f] = t.value; touch(s); save(); }
+  if (t.dataset.l !== undefined && UI.view === "etapa"){
+    const s = est(u, UI.etapa), i = t.dataset.l, k = t.dataset.k; s.l = s.l || {};
+    if (t.dataset.row !== undefined){ s.l[i] = s.l[i] || []; const r = s.l[i][+t.dataset.row]; if (r) r[k] = t.value; }
+    else if (t.dataset.mk){ s.l[i] = s.l[i] || {}; s.l[i][t.dataset.mk] = s.l[i][t.dataset.mk] || {}; s.l[i][t.dataset.mk][k] = t.value; }
+    else if (t.dataset.hid){ s.l[i] = s.l[i] || {}; s.l[i][t.dataset.hid] = s.l[i][t.dataset.hid] || {}; s.l[i][t.dataset.hid][k] = t.value; }
+    touch(s); save();
+    if (t.tagName === "SELECT"){ const y = window.scrollY; render(); window.scrollTo(0, y); }
+  }
+  else if (t.dataset.notas){ const s = est(u, UI.etapa); s.notas = t.value; save(); }
+  else if (t.dataset.f !== undefined){ const s = est(u, UI.etapa); s.f[t.dataset.f] = t.value; touch(s); save(); }
   else if (t.dataset.cv !== undefined){ const s = est(u, UI.etapa); s.cv[t.dataset.cv] = t.value; touch(s); save(); }
   else if (t.dataset.ev){ const s = est(u, UI.etapa); s.ev = t.value; touch(s); save(); }
   else if (t.dataset.gj){ u.g[UI.gate].just = t.value; save(); }
+  else if (t.dataset.tm){ u.t = u.t || {}; u.t[t.dataset.tm] = t.value; save(); }
   else if (t.dataset.pf){ if (t.value.trim()){ u[t.dataset.pf] = t.value; save(); } }
   else if (t.dataset.com !== undefined){ const uid = UI.adminSel; UI.adminCons[uid] = UI.adminCons[uid] || {}; const c = UI.adminCons[uid]; c.com = c.com || {}; c.com[t.dataset.com] = {t: t.value, at: new Date().toISOString()}; consSave(uid); }
 });
@@ -1964,7 +2370,7 @@ document.addEventListener("change", ev => {
   } else if (t.dataset.gc !== undefined){ u.g[UI.gate].c[t.dataset.gc] = t.checked; save(); }
   else if (t.dataset.pfm){ u.modelo = t.value; save(); }
 });
-function touch(s){ if (s.status === "nao"){ s.status = "and"; const c = document.getElementById("st-chip"); if (c) c.innerHTML = chip("and"); } }
+function touch(s){ s.at = new Date().toISOString(); if (s.status === "nao"){ s.status = "and"; const c = document.getElementById("st-chip"); if (c) c.innerHTML = chip("and"); } }
 
 document.addEventListener("submit", async ev => {
   ev.preventDefault();
